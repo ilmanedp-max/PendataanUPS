@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0D10" />
-  <title>Pendataan UPS Toko — EDP Indomaret Area EDP OPR Ilman</title>
+  <meta name="theme-color" content="#090A0D" />
+  <title>Pendataan UPS Toko — EDP Indomaret Area OPR Ilman</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -24,11 +24,11 @@
           },
           colors: {
             base: {
-              bg: '#0B0D10',
-              card: '#12151B',
-              surface: '#181C24',
-              hover: '#1F242F',
-              border: '#232936',
+              bg: '#090A0D',
+              card: '#111318',
+              surface: '#171A21',
+              hover: '#1E222B',
+              border: '#222732',
             },
             brand: {
               blue: '#0066CC',
@@ -51,6 +51,13 @@
     .tabular {
       font-variant-numeric: tabular-nums;
     }
+    /* Crisp Elevated Card Edge in Dark Mode */
+    .dark .card-elevated {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.045), 0 8px 24px -12px rgba(0, 0, 0, 0.65);
+    }
+    .card-elevated {
+      box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+    }
     /* Frosted Header & Dock */
     .surface-blur {
       background: rgba(255, 255, 255, 0.88);
@@ -58,30 +65,34 @@
       -webkit-backdrop-filter: blur(18px) saturate(150%);
     }
     .dark .surface-blur {
-      background: rgba(18, 21, 27, 0.86);
+      background: rgba(17, 19, 24, 0.86);
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
     }
-    /* Subtle Clean Login Surface */
+    /* Subtle Clean Login Canvas */
     .login-canvas {
       background-color: #F4F5F7;
-      background-image: radial-gradient(at 50% 0%, rgba(0, 102, 204, 0.08) 0px, transparent 60%);
+      background-image:
+        radial-gradient(at 50% 0%, rgba(0, 102, 204, 0.08) 0px, transparent 58%),
+        radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
     }
     .dark .login-canvas {
-      background-color: #0B0D10;
-      background-image: radial-gradient(at 50% 0%, rgba(0, 102, 204, 0.14) 0px, transparent 60%);
+      background-color: #090A0D;
+      background-image:
+        radial-gradient(at 50% 0%, rgba(0, 102, 204, 0.15) 0px, transparent 58%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
     }
-    /* Smooth Hardware-Accelerated Transitions */
+    /* Hardware-Accelerated Micro-Interactions */
     .smooth-press {
       transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .smooth-press:active {
-      transform: scale(0.98);
+      transform: scale(0.978);
     }
     @keyframes panelReveal {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -89,13 +100,49 @@
       }
     }
     .animate-reveal {
-      animation: panelReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: panelReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    .stagger-1 { animation-delay: 0.04s; }
+    .stagger-2 { animation-delay: 0.09s; }
+    .stagger-3 { animation-delay: 0.14s; }
+
+    /* Custom Login & System Toast Notification Animations */
+    @keyframes toastEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes toastExit {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.96);
+      }
+    }
+    @keyframes toastTimer {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+    .toast-enter {
+      animation: toastEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .toast-exit {
+      animation: toastExit 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
     /* SweetAlert2 Theme Alignment */
     .dark .swal2-popup {
-      background: #12151B !important;
+      background: #111318 !important;
       color: #F3F4F6 !important;
-      border: 1px solid #232936 !important;
+      border: 1px solid #222732 !important;
       border-radius: 16px !important;
     }
     .dark .swal2-title, .dark .swal2-html-container {
@@ -107,10 +154,15 @@
     }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
   </style>
 </head>
 <body class="bg-[#F6F7F9] dark:bg-base-bg text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-brand-blue selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING NOTIFICATION STACK (NOTIFIKASI KEREN SAAT LOGIN & SINKRON)   -->
+  <!-- ===================================================================== -->
+  <div id="toast-notification-stack" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-[400px] z-50 flex flex-col gap-2.5 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
   <!-- HALAMAN LOGIN (BERSIH, DENGAN JAM REAL-TIME & SAPAAN DINAMIS)          -->
@@ -118,16 +170,17 @@
   <div id="login-view" class="min-h-screen login-canvas flex flex-col justify-between p-4 sm:p-6">
     <!-- Top Bar: Server Status, Live Clock & Theme Toggle -->
     <div class="max-w-md w-full mx-auto flex items-center justify-between gap-2 pt-1">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-base-card border border-slate-200/90 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-base-card border border-slate-200/90 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 card-elevated">
         <span id="login-conn-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
         <span id="login-conn-text">Memeriksa server...</span>
       </div>
 
       <div class="flex items-center gap-2">
-        <div class="px-3 py-1.5 rounded-full bg-white dark:bg-base-card border border-slate-200/90 dark:border-base-border text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-200 tabular shadow-sm">
+        <div class="px-3 py-1.5 rounded-full bg-white dark:bg-base-card border border-slate-200/90 dark:border-base-border text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-200 tabular card-elevated flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span id="login-live-clock">00:00:00</span>
         </div>
-        <button onclick="toggleDarkMode()" title="Ganti Tema" class="w-8 h-8 rounded-full bg-white dark:bg-base-card border border-slate-200/90 dark:border-base-border flex items-center justify-center text-slate-600 dark:text-slate-300 smooth-press shadow-sm">
+        <button onclick="toggleDarkMode()" title="Ganti Tema" class="w-8 h-8 rounded-full bg-white dark:bg-base-card border border-slate-200/90 dark:border-base-border flex items-center justify-center text-slate-600 dark:text-slate-300 smooth-press card-elevated">
           <i data-lucide="sun" class="theme-icon w-3.5 h-3.5"></i>
         </button>
       </div>
@@ -135,7 +188,7 @@
 
     <!-- Center Sign-In Card -->
     <div class="max-w-md w-full mx-auto my-auto py-6 animate-reveal">
-      <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border shadow-xl shadow-slate-900/[0.04] dark:shadow-black/50 overflow-hidden">
+      <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
         <!-- Corporate Accent Bar -->
         <div class="h-1 w-full flex">
           <div class="w-1/3 bg-brand-red"></div>
@@ -158,7 +211,7 @@
               Pendataan UPS Toko
             </h1>
             <p class="text-xs text-slate-500 dark:text-slate-400">
-              EDP &amp; IT Support Indomaret · Area EDP OPR Ilman
+              EDP &amp; IT Support Indomaret · Area OPR Ilman
             </p>
           </div>
 
@@ -201,7 +254,11 @@
               <div class="relative">
                 <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
                 <input type="password" id="login-password" required placeholder="Ketik ulang Kode Toko"
-                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200 dark:border-base-border focus:border-brand-blue dark:focus:border-brand-blue text-sm font-mono focus:outline-none transition" />
+                  class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200 dark:border-base-border focus:border-brand-blue dark:focus:border-brand-blue text-sm font-mono focus:outline-none transition" />
+                <button type="button" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password"
+                  class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 transition">
+                  <i data-lucide="eye" id="password-eye-icon" class="w-4 h-4"></i>
+                </button>
               </div>
             </div>
 
@@ -248,7 +305,7 @@
 
         <!-- Right Controls -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="syncAllData()" title="Perbarui Data" class="w-9 h-9 rounded-xl bg-white dark:bg-base-surface hover:bg-slate-100 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border flex items-center justify-center text-slate-600 dark:text-slate-300 smooth-press">
+          <button onclick="syncAllData(true)" title="Perbarui Data" class="w-9 h-9 rounded-xl bg-white dark:bg-base-surface hover:bg-slate-100 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border flex items-center justify-center text-slate-600 dark:text-slate-300 smooth-press">
             <i data-lucide="refresh-cw" id="sync-icon" class="w-4 h-4"></i>
           </button>
           <button onclick="toggleDarkMode()" title="Ganti Tema" class="w-9 h-9 rounded-xl bg-white dark:bg-base-surface hover:bg-slate-100 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border flex items-center justify-center text-slate-600 dark:text-slate-300 smooth-press">
@@ -268,7 +325,7 @@
       <!-- ================================================================= -->
       <!-- KARTU SAPAAN DINAMIS + JAM DIGITAL REAL-TIME (ADMIN & TOKO)       -->
       <!-- ================================================================= -->
-      <div class="bg-white dark:bg-base-card rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-base-border shadow-sm animate-reveal">
+      <div class="bg-white dark:bg-base-card rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-base-border card-elevated animate-reveal">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
           <!-- Left Greeting -->
           <div class="space-y-1 min-w-0">
@@ -309,16 +366,25 @@
             </div>
           </div>
         </div>
+
+        <!-- Interactive 6-Station Status Strip (Khusus User Toko) -->
+        <div id="user-station-strip-wrapper" class="hidden mt-4 pt-3.5 border-t border-slate-100 dark:border-base-border">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Status Cepat Station 1 – 6 (Ketuk untuk isi / ubah)</span>
+            <span id="user-station-complete-tag" class="text-[11px] font-mono font-semibold text-slate-400">0% Selesai</span>
+          </div>
+          <div id="user-station-strip" class="grid grid-cols-6 gap-1.5 sm:gap-2"></div>
+        </div>
       </div>
 
       <!-- ================================================================= -->
       <!-- VIEW 1: MONITORING & REKAP PER TOKO (KHUSUS ADMIN)                -->
       <!-- ================================================================= -->
-      <section id="section-monitoring" class="hidden space-y-5 animate-reveal">
+      <section id="section-monitoring" class="hidden space-y-5 animate-reveal stagger-1">
 
         <!-- KPI Metrics Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
-          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border">
+          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border card-elevated">
             <div class="flex items-center justify-between text-slate-400">
               <span class="text-[11px] font-semibold">Toko Input</span>
               <i data-lucide="store" class="w-4 h-4 text-brand-blue"></i>
@@ -326,7 +392,7 @@
             <div id="kpi-toko" class="text-lg sm:text-xl font-bold font-mono tabular mt-1.5 text-slate-900 dark:text-white">0 / 0</div>
           </div>
 
-          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border">
+          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border card-elevated">
             <div class="flex items-center justify-between text-slate-400">
               <span class="text-[11px] font-semibold">Total Station</span>
               <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
@@ -334,7 +400,7 @@
             <div id="kpi-total" class="text-lg sm:text-xl font-bold font-mono tabular mt-1.5 text-slate-900 dark:text-white">0</div>
           </div>
 
-          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border">
+          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border card-elevated">
             <div class="flex items-center justify-between text-emerald-500">
               <span class="text-[11px] font-semibold">UPS Bagus</span>
               <i data-lucide="check-circle-2" class="w-4 h-4"></i>
@@ -342,7 +408,7 @@
             <div id="kpi-bagus" class="text-lg sm:text-xl font-bold font-mono tabular mt-1.5 text-emerald-600 dark:text-emerald-400">0</div>
           </div>
 
-          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border">
+          <div class="bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border card-elevated">
             <div class="flex items-center justify-between text-brand-red">
               <span class="text-[11px] font-semibold">UPS Rusak</span>
               <i data-lucide="alert-triangle" class="w-4 h-4"></i>
@@ -350,7 +416,7 @@
             <div id="kpi-rusak" class="text-lg sm:text-xl font-bold font-mono tabular mt-1.5 text-brand-red">0</div>
           </div>
 
-          <div class="col-span-2 sm:col-span-1 bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border">
+          <div class="col-span-2 sm:col-span-1 bg-white dark:bg-base-card rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-base-border card-elevated">
             <div class="flex items-center justify-between text-brand-gold">
               <span class="text-[11px] font-semibold">Tidak Ada</span>
               <i data-lucide="minus-circle" class="w-4 h-4"></i>
@@ -360,7 +426,7 @@
         </div>
 
         <!-- Admin Quick Tools Bar (Export PNG, Backup File, Reset) -->
-        <div class="bg-white dark:bg-base-card p-3.5 sm:px-4 rounded-2xl border border-slate-200/90 dark:border-base-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="bg-white dark:bg-base-card p-3.5 sm:px-4 rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
             Kelola Laporan &amp; Database
           </div>
@@ -401,7 +467,7 @@
         <!-- SUB-VIEW A: REKAP DATA TERATUR & SEJAJAR PER TOKO -->
         <div id="monitor-panel-grouped" class="space-y-3.5">
           <!-- Search & Filter -->
-          <div class="bg-white dark:bg-base-card p-3.5 rounded-2xl border border-slate-200/90 dark:border-base-border grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="bg-white dark:bg-base-card p-3.5 rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-5 relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
               <input type="text" id="filter-search" oninput="renderAdminGroupedData()" placeholder="Cari kode toko, nama toko, merek..."
@@ -448,7 +514,7 @@
         </div>
 
         <!-- SUB-VIEW B: MONITOR STATUS PELAPORAN & AKSES TOKO -->
-        <div id="monitor-panel-checklist" class="hidden bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border overflow-hidden">
+        <div id="monitor-panel-checklist" class="hidden bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
           <div class="p-4 border-b border-slate-200/80 dark:border-base-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="grid grid-cols-3 p-1 rounded-xl bg-slate-100 dark:bg-base-bg border border-slate-200 dark:border-base-border text-xs font-semibold">
               <button type="button" onclick="setStoreMonitorFilter('all')" id="mon-filter-all" class="px-3 py-1.5 rounded-lg bg-brand-blue text-white transition">
@@ -479,11 +545,11 @@
       <!-- ================================================================= -->
       <!-- VIEW 2: FORM INPUT UPS (UNTUK USER TOKO & ADMIN)                  -->
       <!-- ================================================================= -->
-      <section id="section-input" class="hidden animate-reveal">
+      <section id="section-input" class="hidden animate-reveal stagger-1">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
           <!-- Form Card -->
-          <div class="lg:col-span-7 bg-white dark:bg-base-card rounded-2xl p-5 sm:p-6 border border-slate-200/90 dark:border-base-border shadow-sm">
+          <div class="lg:col-span-7 bg-white dark:bg-base-card rounded-2xl p-5 sm:p-6 border border-slate-200/90 dark:border-base-border card-elevated">
             <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200/80 dark:border-base-border">
               <div>
                 <h2 id="form-heading" class="text-base font-bold text-slate-900 dark:text-white">Input Data UPS</h2>
@@ -615,7 +681,7 @@
           <div class="lg:col-span-5 space-y-5">
 
             <!-- Standar Referensi UPS ICA -->
-            <div class="bg-white dark:bg-base-card rounded-2xl p-4 border border-slate-200/90 dark:border-base-border shadow-sm">
+            <div class="bg-white dark:bg-base-card rounded-2xl p-4 border border-slate-200/90 dark:border-base-border card-elevated">
               <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2">
                   <span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">REFERENSI</span>
@@ -665,7 +731,7 @@
             </div>
 
             <!-- Daftar Station Terinput (Urut Station 1–6) -->
-            <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border shadow-sm overflow-hidden">
+            <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
               <div class="p-4 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between">
                 <div>
                   <h3 id="store-history-title" class="text-sm font-bold">Station Terinput</h3>
@@ -688,13 +754,13 @@
       <!-- ================================================================= -->
       <!-- VIEW 3: MASTER TOKO & PENGATURAN (KHUSUS ADMIN)                   -->
       <!-- ================================================================= -->
-      <section id="section-settings" class="hidden space-y-5 animate-reveal">
+      <section id="section-settings" class="hidden space-y-5 animate-reveal stagger-1">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
           <!-- Left Settings Column -->
           <div class="lg:col-span-5 space-y-5">
             <!-- Tambah Toko -->
-            <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border shadow-sm">
+            <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border card-elevated">
               <h3 class="text-sm font-bold mb-1">Tambah Toko Baru</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mb-3.5">
                 Toko login menggunakan <span class="font-mono font-bold text-slate-900 dark:text-white">Kode Toko</span> sebagai Username &amp; Password.
@@ -716,7 +782,7 @@
             </div>
 
             <!-- Import Massal Excel -->
-            <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border shadow-sm">
+            <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border card-elevated">
               <h3 class="text-sm font-bold mb-1">Import Massal dari Excel</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
                 Salin 2 kolom (Kode Toko &amp; Nama Toko) dari Excel lalu tempel di sini:
@@ -731,7 +797,7 @@
             </div>
 
             <!-- Keamanan, Backup & Reset -->
-            <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border shadow-sm space-y-4">
+            <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border card-elevated space-y-4">
               <h3 class="text-sm font-bold">Keamanan, Backup &amp; Reset</h3>
               <form onsubmit="handleUpdateAdminCreds(event)" class="space-y-2.5">
                 <div class="grid grid-cols-2 gap-2">
@@ -767,7 +833,7 @@
           </div>
 
           <!-- Right Master Store List -->
-          <div class="lg:col-span-7 bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border shadow-sm overflow-hidden">
+          <div class="lg:col-span-7 bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold">Daftar Master Toko</h3>
@@ -797,7 +863,7 @@
     <!-- FLOATING BOTTOM NAVIGATION BAR (KHUSUS ADMIN)                         -->
     <!-- ===================================================================== -->
     <nav id="floating-admin-dock" class="hidden fixed bottom-4 inset-x-0 z-40 px-4 pointer-events-none">
-      <div class="max-w-xs mx-auto pointer-events-auto surface-blur border border-slate-200/90 dark:border-base-border rounded-2xl p-1.5 shadow-xl shadow-black/15 grid grid-cols-3 gap-1">
+      <div class="max-w-xs mx-auto pointer-events-auto surface-blur border border-slate-200/90 dark:border-base-border rounded-2xl p-1.5 shadow-xl shadow-black/20 grid grid-cols-3 gap-1">
         <button onclick="switchAdminTab('monitoring')" id="dock-tab-monitoring"
           class="dock-tab-btn flex flex-col items-center justify-center py-2 px-3 rounded-xl bg-brand-blue text-white font-semibold text-[11px] smooth-press">
           <i data-lucide="layout-grid" class="w-4 h-4 mb-0.5"></i>
@@ -832,7 +898,7 @@
         <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #0066CC; text-transform: uppercase;">
           EDP &amp; IT SUPPORT INDOMARET · AREA EDP OPR ILMAN
         </div>
-        <div style="font-size: 24px; font-weight: 800; color: #0B0D10; margin-top: 4px;">
+        <div style="font-size: 24px; font-weight: 800; color: #090A0D; margin-top: 4px;">
           LAPORAN PENDATAAN UPS TOKO (REKAP PER TOKO)
         </div>
       </div>
@@ -867,7 +933,7 @@
 
     <table style="width: 100%; border-collapse: collapse; font-size: 12px; border: 1.5px solid #94a3b8;">
       <thead>
-        <tr style="background: #0B0D10; color: #ffffff; text-align: left; font-size: 11px; letter-spacing: 0.5px;">
+        <tr style="background: #090A0D; color: #ffffff; text-align: left; font-size: 11px; letter-spacing: 0.5px;">
           <th style="padding: 12px 10px; border: 1px solid #1e293b; width: 46px; text-align: center;">NO</th>
           <th style="padding: 12px 10px; border: 1px solid #1e293b; width: 95px;">KODE</th>
           <th style="padding: 12px 10px; border: 1px solid #1e293b; width: 230px;">NAMA TOKO</th>
@@ -912,6 +978,123 @@
     }
 
     // =========================================================================
+    // CUSTOM SLIDE-IN NOTIFICATION & SOFT CHIME AUDIO
+    // =========================================================================
+    function playNotificationChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const notes = [587.33, 880]; // D5 -> A5 clean harmonic interval
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + idx * 0.09 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.32);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.34);
+        });
+      } catch (e) {
+        // Ignore if browser blocks audio
+      }
+    }
+
+    function showSystemNotification({ title, message, badge = "", timeText = "", duration = 4800, playSound = false }) {
+      const stack = document.getElementById("toast-notification-stack");
+      if (!stack) return;
+
+      if (playSound) playNotificationChime();
+
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto relative overflow-hidden rounded-2xl bg-white/95 dark:bg-[#14171F]/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xl shadow-slate-900/15 dark:shadow-black/70 p-4 toast-enter";
+
+      toast.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/12 dark:bg-emerald-500/15 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${badge ? `<span class="px-2 py-0.5 rounded-md bg-brand-blue text-white font-mono text-[10px] font-bold shrink-0">${escapeHtml(badge)}</span>` : ""}
+                <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(title)}</span>
+              </div>
+              <button type="button" class="toast-close-btn text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded-lg transition shrink-0">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1">
+              ${escapeHtml(message)}
+            </p>
+            ${timeText ? `
+              <div class="flex items-center gap-1.5 text-[10px] font-mono font-medium text-slate-400 mt-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>${escapeHtml(timeText)}</span>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-0 h-[2.5px] bg-gradient-to-r from-brand-blue to-emerald-500" style="animation: toastTimer ${duration}ms linear forwards;"></div>
+      `;
+
+      stack.appendChild(toast);
+      lucide.createIcons();
+
+      const dismiss = () => {
+        if (!toast.parentNode) return;
+        toast.classList.remove("toast-enter");
+        toast.classList.add("toast-exit");
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 250);
+      };
+
+      toast.querySelector(".toast-close-btn").addEventListener("click", dismiss);
+      setTimeout(dismiss, duration);
+    }
+
+    function triggerLoginWelcomeNotification() {
+      if (!currentSession) return;
+      const now = new Date();
+      const greeting = getIndonesianGreeting(now.getHours());
+      const pad = n => String(n).padStart(2, "0");
+      const timeStamp = `Sesi Aktif • ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WITA`;
+
+      if (currentSession.role === "admin") {
+        const tokoSudah = new Set(allUpsData.map(d => d.kodeToko)).size;
+        const totalToko = masterStores.length;
+        showSystemNotification({
+          badge: "ADMIN EDP",
+          title: `${greeting}, Admin OPR Ilman`,
+          message: `Login berhasil. ${tokoSudah} dari ${totalToko} toko telah mengirimkan laporan UPS.`,
+          timeText: timeStamp,
+          duration: 5200,
+          playSound: true
+        });
+      } else {
+        const myItems = allUpsData.filter(d => d.kodeToko === currentSession.kodeToko);
+        const filledCount = new Set(myItems.map(d => d.station)).size;
+        showSystemNotification({
+          badge: currentSession.kodeToko,
+          title: `${greeting}, Tim ${currentSession.namaToko}`,
+          message: `Login berhasil. Progres pelaporan toko Anda saat ini ${filledCount} dari 6 station.`,
+          timeText: timeStamp,
+          duration: 5200,
+          playSound: true
+        });
+      }
+    }
+
+    // =========================================================================
     // JAM REAL-TIME & SAPAAN OTOMATIS SESUAI WAKTU
     // =========================================================================
     function getIndonesianGreeting(hour) {
@@ -933,15 +1116,13 @@
       const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
       const dateStr = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
 
-      // Update Login Screen Clock & Greeting
       const loginClock = document.getElementById("login-live-clock");
       const loginDate = document.getElementById("login-live-date");
       const loginGreeting = document.getElementById("login-greeting-badge");
       if (loginClock) loginClock.textContent = timeStr;
       if (loginDate) loginDate.textContent = dateStr;
-      if (loginGreeting) loginGreeting.textContent = `${greeting}`;
+      if (loginGreeting) loginGreeting.textContent = greeting;
 
-      // Update App Screen Clock & Greeting
       const appClock = document.getElementById("app-live-clock");
       const appDate = document.getElementById("app-live-date");
       const appGreetingLabel = document.getElementById("app-greeting-label");
@@ -978,7 +1159,7 @@
       const savedSession = sessionStorage.getItem("edp_ups_session");
       if (savedSession) {
         currentSession = JSON.parse(savedSession);
-        enterApp();
+        enterApp(false);
       }
     });
 
@@ -993,6 +1174,17 @@
       document.querySelectorAll(".theme-icon").forEach(icon => {
         icon.setAttribute("data-lucide", isDark ? "sun" : "moon");
       });
+      lucide.createIcons();
+    }
+
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById("login-password");
+      const eyeIcon = document.getElementById("password-eye-icon");
+      if (!passInput || !eyeIcon) return;
+
+      const isPassword = passInput.type === "password";
+      passInput.type = isPassword ? "text" : "password";
+      eyeIcon.setAttribute("data-lucide", isPassword ? "eye-off" : "eye");
       lucide.createIcons();
     }
 
@@ -1036,7 +1228,7 @@
       if (url) {
         localStorage.setItem("edp_ups_api_url", url.trim());
         updateServerStatusIndicators();
-        syncAllData();
+        syncAllData(true);
       }
     }
 
@@ -1091,7 +1283,8 @@
       const btn = document.getElementById("btn-login");
 
       btn.disabled = true;
-      btn.innerHTML = `<span>Memverifikasi...</span>`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memverifikasi Sesi...</span>`;
+      lucide.createIcons();
 
       try {
         const res = await fetch(url, {
@@ -1103,7 +1296,7 @@
         if (json.status === "success") {
           currentSession = json;
           sessionStorage.setItem("edp_ups_session", JSON.stringify(json));
-          enterApp();
+          await enterApp(true);
         } else {
           Swal.fire("Gagal Masuk", json.message || "Pastikan Kode Toko benar dan status toko Aktif.", "error");
         }
@@ -1120,12 +1313,15 @@
       sessionStorage.removeItem("edp_ups_session");
       currentSession = null;
       document.getElementById("login-form").reset();
+      document.getElementById("login-password").type = "password";
+      document.getElementById("password-eye-icon").setAttribute("data-lucide", "eye");
       document.getElementById("app-view").classList.add("hidden");
       document.getElementById("login-view").classList.remove("hidden");
       updateServerStatusIndicators();
+      lucide.createIcons();
     }
 
-    async function enterApp() {
+    async function enterApp(isFreshLogin = false) {
       document.getElementById("login-view").classList.add("hidden");
       document.getElementById("app-view").classList.remove("hidden");
 
@@ -1136,6 +1332,7 @@
         document.getElementById("app-greeting-name").textContent = "Admin EDP — Area OPR Ilman";
         document.getElementById("app-greeting-desc").textContent = "Pantau kesiapan perangkat UPS seluruh toko secara teratur dari Station 1 sampai 6.";
         document.getElementById("user-progress-pill").classList.add("hidden");
+        document.getElementById("user-station-strip-wrapper").classList.add("hidden");
 
         document.getElementById("floating-admin-dock").classList.remove("hidden");
         document.getElementById("admin-store-selector-box").classList.remove("hidden");
@@ -1149,6 +1346,7 @@
         document.getElementById("app-greeting-name").textContent = `Tim Toko ${currentSession.namaToko} (${currentSession.kodeToko})`;
         document.getElementById("app-greeting-desc").textContent = "Silakan laporkan kondisi UPS Station 1 sampai 6. Pilih Tidak Ada jika station belum memakai UPS.";
         document.getElementById("user-progress-pill").classList.remove("hidden");
+        document.getElementById("user-station-strip-wrapper").classList.remove("hidden");
 
         document.getElementById("floating-admin-dock").classList.add("hidden");
         document.getElementById("section-monitoring").classList.add("hidden");
@@ -1163,9 +1361,14 @@
 
       updateClockAndGreeting();
       lucide.createIcons();
-      await syncAllData();
+      await syncAllData(false);
+
       if (currentSession.role === "user") {
         resetUpsForm(true);
+      }
+
+      if (isFreshLogin) {
+        triggerLoginWelcomeNotification();
       }
     }
 
@@ -1260,7 +1463,7 @@
     // =========================================================================
     // SINKRONISASI DATA SPREADSHEET
     // =========================================================================
-    async function syncAllData() {
+    async function syncAllData(notifyManual = false) {
       const url = getScriptUrl();
       if (!url) return;
 
@@ -1287,6 +1490,15 @@
             renderAdminGroupedData();
             renderMasterStores();
           }
+
+          if (notifyManual) {
+            showSystemNotification({
+              badge: "SINKRON",
+              title: "Data Berhasil Diperbarui",
+              message: `Tersinkronisasi ${allUpsData.length} catatan station dari ${masterStores.length} toko.`,
+              duration: 2800
+            });
+          }
         }
       } catch (err) {
         console.error(err);
@@ -1299,7 +1511,54 @@
       if (!currentSession || currentSession.role !== "user") return;
       const myItems = allUpsData.filter(d => d.kodeToko === currentSession.kodeToko);
       const uniqueStations = new Set(myItems.map(d => d.station)).size;
+      const pct = Math.round((uniqueStations / 6) * 100);
+
       document.getElementById("welcome-progress-text").textContent = `${uniqueStations} / 6 Station`;
+      const pctTag = document.getElementById("user-station-complete-tag");
+      if (pctTag) pctTag.textContent = `${pct}% Selesai`;
+
+      const strip = document.getElementById("user-station-strip");
+      if (!strip) return;
+
+      const bySt = {};
+      myItems.forEach(item => { bySt[item.station] = item; });
+
+      const stations = ["Station 1", "Station 2", "Station 3", "Station 4", "Station 5", "Station 6"];
+      strip.innerHTML = stations.map((st, idx) => {
+        const rec = bySt[st];
+        if (!rec) {
+          return `
+            <button type="button" onclick="selectUserStationFromStrip('${st}')"
+              class="py-2 px-1 rounded-xl border border-dashed border-slate-200 dark:border-base-border bg-slate-50/70 dark:bg-base-surface/60 text-center smooth-press">
+              <div class="font-mono text-[10px] font-bold text-slate-400">ST ${idx + 1}</div>
+              <div class="text-[9px] text-slate-400 mt-0.5">Kosong</div>
+            </button>
+          `;
+        }
+        const s = rec.statusUps.toLowerCase();
+        let cls = "border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/35 text-amber-700 dark:text-amber-300";
+        let lbl = "Tidak Ada";
+        if (s === "bagus") {
+          cls = "border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/35 text-emerald-700 dark:text-emerald-400";
+          lbl = "Bagus";
+        } else if (s === "rusak") {
+          cls = "border-rose-200 dark:border-rose-800/60 bg-rose-50/80 dark:bg-rose-950/35 text-brand-red";
+          lbl = "Rusak";
+        }
+        return `
+          <button type="button" onclick="editUpsItem('${rec.id}')"
+            class="py-2 px-1 rounded-xl border ${cls} text-center smooth-press">
+            <div class="font-mono text-[10px] font-bold">ST ${idx + 1}</div>
+            <div class="text-[9px] font-semibold truncate mt-0.5">${lbl}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectUserStationFromStrip(stationName) {
+      resetUpsForm(false);
+      renderStationRadios(stationName);
+      document.getElementById("input-merek-ups").focus();
     }
 
     function getActiveTargetKode() {
@@ -1440,14 +1699,13 @@
         });
         const json = await res.json();
         if (json.status === "success") {
-          Swal.fire({
-            icon: "success",
-            title: id ? "Data Diperbarui" : "Data Tersimpan",
-            text: `${kodeToko} · ${station} (${merekUps} - ${statusUps})`,
-            timer: 1150,
-            showConfirmButton: false
+          showSystemNotification({
+            badge: kodeToko,
+            title: id ? "Data Station Diperbarui" : "Data Station Tersimpan",
+            message: `${station} • ${merekUps} (${statusUps}) berhasil dicatat.`,
+            duration: 3200
           });
-          await syncAllData();
+          await syncAllData(false);
           resetUpsForm(true);
         } else {
           throw new Error(json.message);
@@ -1534,8 +1792,13 @@
         });
         const json = await res.json();
         if (json.status === "success") {
-          Swal.fire({ icon: "success", title: "Terhapus", timer: 900, showConfirmButton: false });
-          await syncAllData();
+          showSystemNotification({
+            badge: "DIHAPUS",
+            title: "Data Station Dihapus",
+            message: `${label} berhasil dihapus dari database.`,
+            duration: 2800
+          });
+          await syncAllData(false);
         }
       } catch (err) {
         Swal.fire("Error", err.message, "error");
@@ -1725,7 +1988,7 @@
           }
         }
 
-        await syncAllData();
+        await syncAllData(false);
         Swal.fire({
           icon: "success",
           title: "Reset Selesai",
@@ -1891,7 +2154,7 @@
           });
         }
         Swal.fire({ icon: "success", title: "Diperbarui", timer: 1000, showConfirmButton: false });
-        await syncAllData();
+        await syncAllData(false);
       } catch (err) {
         Swal.fire("Error", err.message, "error");
       }
@@ -1953,7 +2216,7 @@
 
       if (groups.length === 0) {
         container.innerHTML = `
-          <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border py-12 text-center text-xs text-slate-400">
+          <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated py-12 text-center text-xs text-slate-400">
             Tidak ada data UPS yang sesuai filter pencarian.
           </div>`;
         return;
@@ -2023,7 +2286,7 @@
         `).join("");
 
         return `
-          <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border shadow-sm overflow-hidden">
+          <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
             <div class="px-4 py-3 border-b border-slate-200/80 dark:border-base-border flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="px-2.5 py-1 rounded-lg bg-brand-blue text-white font-mono text-xs font-bold shrink-0">
@@ -2124,8 +2387,13 @@
         if (json.status === "success") {
           document.getElementById("set-kode-toko").value = "";
           document.getElementById("set-nama-toko").value = "";
-          Swal.fire({ icon: "success", title: "Toko Ditambahkan", text: `Login ${kodeToko} aktif.`, timer: 1200, showConfirmButton: false });
-          await syncAllData();
+          showSystemNotification({
+            badge: kodeToko,
+            title: "Toko Baru Diaktifkan",
+            message: `${namaToko} kini dapat login menggunakan Kode Toko ${kodeToko}.`,
+            duration: 3200
+          });
+          await syncAllData(false);
         } else {
           throw new Error(json.message);
         }
@@ -2167,7 +2435,7 @@
         if (json.status === "success") {
           document.getElementById("bulk-store-text").value = "";
           Swal.fire("Import Berhasil", json.message, "success");
-          await syncAllData();
+          await syncAllData(false);
         }
       } catch (err) {
         Swal.fire("Gagal Import", err.message, "error");
@@ -2223,7 +2491,7 @@
           body: JSON.stringify({ action: "toggle_store", kodeToko })
         });
         const json = await res.json();
-        if (json.status === "success") await syncAllData();
+        if (json.status === "success") await syncAllData(false);
       } catch (err) {
         Swal.fire("Error", err.message, "error");
       }
@@ -2247,7 +2515,7 @@
           body: JSON.stringify({ action: "delete_store", kodeToko })
         });
         const json = await res.json();
-        if (json.status === "success") await syncAllData();
+        if (json.status === "success") await syncAllData(false);
       } catch (err) {
         Swal.fire("Error", err.message, "error");
       }
@@ -2265,7 +2533,12 @@
         });
         const json = await res.json();
         if (json.status === "success") {
-          Swal.fire("Tersimpan", "Akun admin berhasil diperbarui.", "success");
+          showSystemNotification({
+            badge: "ADMIN EDP",
+            title: "Akun Admin Diperbarui",
+            message: "Username dan password baru telah tersimpan.",
+            duration: 3000
+          });
         }
       } catch (err) {
         Swal.fire("Error", err.message, "error");
@@ -2275,12 +2548,11 @@
     function copyShareLink() {
       const url = window.location.href.split("#")[0];
       navigator.clipboard.writeText(url);
-      Swal.fire({
-        icon: "success",
-        title: "Link Disalin",
-        text: "Kirimkan link ini ke grup toko. User login memakai Kode Toko (Username & Password sama).",
-        timer: 2000,
-        showConfirmButton: false
+      showSystemNotification({
+        badge: "LINK",
+        title: "Link Aplikasi Disalin",
+        message: "Bagikan ke grup toko. User login memakai Kode Toko sebagai Username & Password.",
+        duration: 3600
       });
     }
 

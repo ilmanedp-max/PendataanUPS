@@ -51,14 +51,12 @@
     .tabular {
       font-variant-numeric: tabular-nums;
     }
-    /* Crisp Elevated Card Edge in Dark Mode */
     .dark .card-elevated {
       box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.045), 0 8px 24px -12px rgba(0, 0, 0, 0.65);
     }
     .card-elevated {
       box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
     }
-    /* Frosted Header & Dock */
     .surface-blur {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px) saturate(150%);
@@ -69,7 +67,6 @@
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
     }
-    /* Subtle Clean Login Canvas */
     .login-canvas {
       background-color: #F4F5F7;
       background-image:
@@ -82,7 +79,6 @@
         radial-gradient(at 50% 0%, rgba(0, 102, 204, 0.15) 0px, transparent 58%),
         radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
     }
-    /* Hardware-Accelerated Micro-Interactions */
     .smooth-press {
       transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
@@ -104,7 +100,6 @@
     }
     .stagger-1 { animation-delay: 0.04s; }
     .stagger-2 { animation-delay: 0.09s; }
-    .stagger-3 { animation-delay: 0.14s; }
 
     /* Custom Login & System Toast Notification Animations */
     @keyframes toastEnter {
@@ -160,15 +155,14 @@
 <body class="bg-[#F6F7F9] dark:bg-base-bg text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-brand-blue selection:text-white">
 
   <!-- ===================================================================== -->
-  <!-- FLOATING NOTIFICATION STACK (NOTIFIKASI KEREN SAAT LOGIN & SINKRON)   -->
+  <!-- FLOATING NOTIFICATION STACK (NOTIFIKASI SAAT LOGIN & SINKRON)         -->
   <!-- ===================================================================== -->
   <div id="toast-notification-stack" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-[400px] z-50 flex flex-col gap-2.5 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- HALAMAN LOGIN (BERSIH, DENGAN JAM REAL-TIME & SAPAAN DINAMIS)          -->
+  <!-- HALAMAN LOGIN                                                         -->
   <!-- ===================================================================== -->
   <div id="login-view" class="min-h-screen login-canvas flex flex-col justify-between p-4 sm:p-6">
-    <!-- Top Bar: Server Status, Live Clock & Theme Toggle -->
     <div class="max-w-md w-full mx-auto flex items-center justify-between gap-2 pt-1">
       <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-base-card border border-slate-200/90 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 card-elevated">
         <span id="login-conn-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -186,10 +180,8 @@
       </div>
     </div>
 
-    <!-- Center Sign-In Card -->
     <div class="max-w-md w-full mx-auto my-auto py-6 animate-reveal">
       <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
-        <!-- Corporate Accent Bar -->
         <div class="h-1 w-full flex">
           <div class="w-1/3 bg-brand-red"></div>
           <div class="w-1/3 bg-brand-blue"></div>
@@ -197,7 +189,6 @@
         </div>
 
         <div class="p-6 sm:p-8 space-y-6">
-          <!-- Dynamic Greeting & Brand Header -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span id="login-greeting-badge" class="text-xs font-semibold text-brand-blue dark:text-sky-400">
@@ -215,7 +206,6 @@
             </p>
           </div>
 
-          <!-- Role Selector -->
           <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-base-bg border border-slate-200/80 dark:border-base-border text-xs font-semibold">
             <button type="button" id="tab-login-user" onclick="setLoginMode('user')" class="py-2 rounded-lg bg-white dark:bg-base-surface text-slate-900 dark:text-white shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5">
               <i data-lucide="store" class="w-3.5 h-3.5 text-brand-blue"></i>
@@ -227,7 +217,6 @@
             </button>
           </div>
 
-          <!-- Store Instruction Note -->
           <div id="user-login-guide" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200/80 dark:border-base-border flex items-start gap-2.5">
             <i data-lucide="info" class="w-4 h-4 text-brand-blue dark:text-sky-400 shrink-0 mt-0.5"></i>
             <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -272,7 +261,6 @@
       </div>
     </div>
 
-    <!-- Footer -->
     <div class="text-center text-[11px] text-slate-400 dark:text-slate-500 font-medium pb-1">
       EDP | IT SUPPORT · AREA EDP OPR ILMAN
     </div>
@@ -286,7 +274,6 @@
     <!-- Sticky Header -->
     <header class="sticky top-0 z-30 surface-blur border-b border-slate-200/80 dark:border-base-border">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-        <!-- Left Identity -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-lg bg-brand-blue text-white flex items-center justify-center font-mono font-bold text-xs shrink-0 shadow-sm">
             UPS
@@ -303,7 +290,6 @@
           </div>
         </div>
 
-        <!-- Right Controls -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button onclick="syncAllData(true)" title="Perbarui Data" class="w-9 h-9 rounded-xl bg-white dark:bg-base-surface hover:bg-slate-100 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border flex items-center justify-center text-slate-600 dark:text-slate-300 smooth-press">
             <i data-lucide="refresh-cw" id="sync-icon" class="w-4 h-4"></i>
@@ -323,7 +309,7 @@
     <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-28 flex-1 space-y-5">
 
       <!-- ================================================================= -->
-      <!-- KARTU SAPAAN DINAMIS + JAM DIGITAL REAL-TIME (ADMIN & TOKO)       -->
+      <!-- KARTU SAPAAN DINAMIS + JAM + PEMILIH JUMLAH STATION TOKO          -->
       <!-- ================================================================= -->
       <div class="bg-white dark:bg-base-card rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-base-border card-elevated animate-reveal">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
@@ -339,22 +325,20 @@
               </span>
             </div>
             <h2 id="app-greeting-name" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
-              Admin EDP — Area EDP OPR Ilman
+              Admin EDP — Area OPR Ilman
             </h2>
             <p id="app-greeting-desc" class="text-xs text-slate-500 dark:text-slate-400">
-              Pantau kesiapan perangkat UPS seluruh toko secara teratur dari Station 1 sampai 6.
+              Pantau kesiapan perangkat UPS seluruh toko secara teratur sesuai jumlah station masing-masing toko.
             </p>
           </div>
 
           <!-- Right Live Clock & Progress Pill -->
           <div class="flex items-center justify-between sm:justify-end gap-3 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-base-border shrink-0">
-            <!-- Store Progress (Only visible when logged in as User Store) -->
             <div id="user-progress-pill" class="hidden px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-left sm:text-right">
               <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Progres Toko</div>
               <div id="welcome-progress-text" class="text-sm font-bold font-mono tabular text-brand-blue dark:text-sky-400">0 / 6 Station</div>
             </div>
 
-            <!-- Live Clock Box -->
             <div class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-right">
               <div class="flex items-center justify-end gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -367,13 +351,17 @@
           </div>
         </div>
 
-        <!-- Interactive 6-Station Status Strip (Khusus User Toko) -->
-        <div id="user-station-strip-wrapper" class="hidden mt-4 pt-3.5 border-t border-slate-100 dark:border-base-border">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Status Cepat Station 1 – 6 (Ketuk untuk isi / ubah)</span>
-            <span id="user-station-complete-tag" class="text-[11px] font-mono font-semibold text-slate-400">0% Selesai</span>
+        <!-- Dynamic Station Strip (Khusus User Toko) -->
+        <div id="user-station-strip-wrapper" class="hidden mt-4 pt-3.5 border-t border-slate-100 dark:border-base-border space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              Status Station Toko (Ketuk kotak untuk isi / ubah)
+            </span>
+            <span id="user-station-complete-tag" class="text-[11px] font-mono font-bold text-brand-blue dark:text-sky-400">
+              0% Selesai
+            </span>
           </div>
-          <div id="user-station-strip" class="grid grid-cols-6 gap-1.5 sm:gap-2"></div>
+          <div id="user-station-strip" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-2"></div>
         </div>
       </div>
 
@@ -425,7 +413,7 @@
           </div>
         </div>
 
-        <!-- Admin Quick Tools Bar (Export PNG, Backup File, Reset) -->
+        <!-- Admin Quick Tools Bar -->
         <div class="bg-white dark:bg-base-card p-3.5 sm:px-4 rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
             Kelola Laporan &amp; Database
@@ -466,7 +454,6 @@
 
         <!-- SUB-VIEW A: REKAP DATA TERATUR & SEJAJAR PER TOKO -->
         <div id="monitor-panel-grouped" class="space-y-3.5">
-          <!-- Search & Filter -->
           <div class="bg-white dark:bg-base-card p-3.5 rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-5 relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
@@ -507,7 +494,6 @@
             </div>
           </div>
 
-          <!-- Aligned Per-Store Matrix Container -->
           <div id="admin-grouped-container" class="space-y-3.5">
             <div class="py-12 text-center text-xs text-slate-400">Memuat data toko...</div>
           </div>
@@ -543,211 +529,219 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 2: FORM INPUT UPS (UNTUK USER TOKO & ADMIN)                  -->
+      <!-- VIEW 2: FORM INPUT UPS (KOLOM TERPISAH, JELAS, & DINAMIS)         -->
       <!-- ================================================================= -->
       <section id="section-input" class="hidden animate-reveal stagger-1">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-          <!-- Form Card -->
-          <div class="lg:col-span-7 bg-white dark:bg-base-card rounded-2xl p-5 sm:p-6 border border-slate-200/90 dark:border-base-border card-elevated">
-            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200/80 dark:border-base-border">
-              <div>
-                <h2 id="form-heading" class="text-base font-bold text-slate-900 dark:text-white">Input Data UPS</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pilih station, merek, dan kondisi UPS dengan sekali tap.</p>
-              </div>
-              <button type="button" id="btn-cancel-edit" onclick="resetUpsForm(false)" class="hidden px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-brand-red text-xs font-semibold smooth-press">
-                Batal Edit
-              </button>
-            </div>
-
-            <form id="ups-form" onsubmit="handleSaveUps(event)" class="space-y-5">
+          <!-- Left Column: Separated Modular Input Cards -->
+          <div class="lg:col-span-7">
+            <form id="ups-form" onsubmit="handleSaveUps(event)" class="space-y-4">
               <input type="hidden" id="edit-ups-id" value="" />
 
-              <!-- Identitas Toko -->
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200/80 dark:border-base-border space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Identitas Toko</span>
-                  <span id="store-lock-badge" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <i data-lucide="lock" class="w-3 h-3"></i> Terkunci
-                  </span>
+              <!-- BLOK A: IDENTITAS TOKO & PILIHAN JUMLAH STATION -->
+              <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
+                <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-base-surface/80 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
+                    <span id="form-heading" class="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
+                      Identitas &amp; Jumlah Station Toko
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="btn-cancel-edit" onclick="resetUpsForm(false)" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 text-brand-red text-[11px] font-bold smooth-press">
+                      Batal Edit
+                    </button>
+                    <span id="store-lock-badge" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                      <i data-lucide="lock" class="w-3 h-3"></i> Terkunci
+                    </span>
+                  </div>
                 </div>
 
-                <!-- Dropdown Pilih Toko (Admin) -->
-                <div id="admin-store-selector-box" class="hidden">
-                  <select id="select-kode-toko" onchange="onAdminSelectStore()"
-                    class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-base-bg border border-slate-200 dark:border-base-border text-xs font-mono font-bold focus:outline-none focus:border-brand-blue">
-                    <option value="">-- Pilih Kode Toko --</option>
-                  </select>
-                </div>
+                <div class="p-4 sm:p-5 space-y-4">
+                  <!-- Dropdown Pilih Toko (Khusus Admin) -->
+                  <div id="admin-store-selector-box" class="hidden">
+                    <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Pilih Toko Tujuan</label>
+                    <select id="select-kode-toko" onchange="onAdminSelectStore()"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200 dark:border-base-border text-xs font-mono font-bold focus:outline-none focus:border-brand-blue">
+                      <option value="">-- Pilih Kode Toko --</option>
+                    </select>
+                  </div>
 
-                <div class="grid grid-cols-3 gap-2">
-                  <input type="text" id="display-kode-toko" readonly placeholder="-"
-                    class="w-full px-3 py-2 rounded-xl bg-white dark:bg-base-bg border border-slate-200/80 dark:border-base-border text-xs font-mono font-bold text-brand-blue dark:text-sky-400 cursor-not-allowed" />
-                  <input type="text" id="display-nama-toko" readonly placeholder="Nama Toko..."
-                    class="col-span-2 w-full px-3 py-2 rounded-xl bg-white dark:bg-base-bg border border-slate-200/80 dark:border-base-border text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-not-allowed" />
-                </div>
-              </div>
-
-              <!-- 1. STATION -->
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <label class="text-xs font-bold text-slate-800 dark:text-slate-200">1. Nomor Station</label>
-                  <span class="text-[11px] text-slate-400">Station 1 – 6</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2" id="station-radio-grid"></div>
-              </div>
-
-              <!-- 2. MEREK UPS -->
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <label class="text-xs font-bold text-slate-800 dark:text-slate-200">2. Merek UPS</label>
-                  <span class="text-[11px] text-slate-400">Pilih atau ketik manual</span>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2 mb-2.5">
-                  <button type="button" onclick="pickBrand('ICA')" class="py-2.5 rounded-xl bg-blue-50 dark:bg-sky-950/50 border border-blue-200 dark:border-sky-800/60 text-brand-blue dark:text-sky-400 font-mono text-xs font-bold smooth-press">ICA</button>
-                  <button type="button" onclick="pickBrand('APC')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-semibold smooth-press">APC</button>
-                  <button type="button" onclick="pickBrand('GEAR')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-semibold smooth-press">GEAR</button>
-                  <button type="button" onclick="pickBrand('WEARNES')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-semibold smooth-press">WEARNES</button>
-                  <button type="button" onclick="pickBrand('PROLINK')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-semibold smooth-press">PROLINK</button>
-                  <button type="button" onclick="pickBrand('EATON')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-semibold smooth-press">EATON</button>
-                  <button type="button" onclick="pickBrand('LAPLACE')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-semibold smooth-press">LAPLACE</button>
-                  <button type="button" onclick="pickBrand('KENIKA')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-semibold smooth-press">KENIKA</button>
-                  <button type="button" onclick="pickBrand('TIDAK ADA')" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 font-mono text-xs font-bold smooth-press">TIDAK ADA</button>
-                </div>
-
-                <input type="text" id="input-merek-ups" required placeholder="Nama merek UPS..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200 dark:border-base-border focus:border-brand-blue text-xs sm:text-sm font-mono font-bold uppercase focus:outline-none transition" />
-              </div>
-
-              <!-- 3. KONDISI UPS -->
-              <div>
-                <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">3. Kondisi Perangkat</label>
-
-                <div class="grid grid-cols-3 gap-2">
-                  <label class="cursor-pointer smooth-press">
-                    <input type="radio" name="statusUps" value="Bagus" class="peer sr-only" checked />
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border peer-checked:bg-emerald-600 peer-checked:border-emerald-600 peer-checked:text-white text-center transition-all duration-150">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 mx-auto mb-1"></i>
-                      <div class="text-xs font-bold">Bagus</div>
-                      <div class="text-[10px] opacity-80">Normal</div>
+                  <!-- Kolom Kode & Nama Toko Terpisah -->
+                  <div class="grid grid-cols-12 gap-2.5">
+                    <div class="col-span-4">
+                      <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Kode Toko</label>
+                      <input type="text" id="display-kode-toko" readonly placeholder="-"
+                        class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200/90 dark:border-base-border text-xs sm:text-sm font-mono font-bold text-brand-blue dark:text-sky-400 cursor-not-allowed" />
                     </div>
-                  </label>
-
-                  <label class="cursor-pointer smooth-press">
-                    <input type="radio" name="statusUps" value="Rusak" class="peer sr-only" />
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border peer-checked:bg-brand-red peer-checked:border-brand-red peer-checked:text-white text-center transition-all duration-150">
-                      <i data-lucide="x-circle" class="w-4 h-4 mx-auto mb-1"></i>
-                      <div class="text-xs font-bold">Rusak</div>
-                      <div class="text-[10px] opacity-80">Drop / Mati</div>
+                    <div class="col-span-8">
+                      <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Nama Toko</label>
+                      <input type="text" id="display-nama-toko" readonly placeholder="Nama Toko..."
+                        class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200/90 dark:border-base-border text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 cursor-not-allowed" />
                     </div>
-                  </label>
+                  </div>
 
-                  <label class="cursor-pointer smooth-press">
-                    <input type="radio" name="statusUps" value="Tidak Ada" class="peer sr-only" />
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border peer-checked:bg-amber-500 peer-checked:border-amber-500 peer-checked:text-white text-center transition-all duration-150">
-                      <i data-lucide="minus-circle" class="w-4 h-4 mx-auto mb-1"></i>
-                      <div class="text-xs font-bold">Tidak Ada</div>
-                      <div class="text-[10px] opacity-80">Kosong</div>
+                  <!-- Pemilih Jumlah Station di Toko (1 - 6) -->
+                  <div class="pt-3 border-t border-slate-100 dark:border-base-border">
+                    <div class="flex items-center justify-between mb-2">
+                      <label class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="sliders" class="w-3.5 h-3.5 text-brand-blue dark:text-sky-400"></i>
+                        <span>Jumlah Station di Toko Ini</span>
+                      </label>
+                      <span id="station-count-active-label" class="px-2 py-0.5 rounded-md bg-brand-blue/10 text-brand-blue dark:text-sky-400 font-mono text-[11px] font-bold">
+                        6 Station
+                      </span>
                     </div>
-                  </label>
+                    <div id="station-count-selector" class="grid grid-cols-6 gap-1.5 sm:gap-2">
+                      <!-- Rendered dynamically by JS (1 to 6) -->
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1.5">
+                      Pilih total station yang ada di toko (1 sampai 6). Kolom station di bawah akan langsung menyesuaikan.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <!-- 4. KETERANGAN -->
-              <div>
-                <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">4. Keterangan (Opsional)</label>
-
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  <button type="button" onclick="pickNote('Normal backup')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Normal backup</button>
-                  <button type="button" onclick="pickNote('Baterai drop / tidak tahan')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Baterai drop</button>
-                  <button type="button" onclick="pickNote('Mati total')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Mati total</button>
-                  <button type="button" onclick="pickNote('Tidak ada UPS')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Tidak ada UPS</button>
+              <!-- BLOK 1: PILIH NOMOR STATION -->
+              <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
+                <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-base-surface/80 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-brand-blue text-white font-mono text-[10px] font-bold">01</span>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Pilih Nomor Station</h3>
+                  </div>
+                  <span id="step1-station-range-badge" class="text-[11px] font-mono font-semibold text-slate-400">Station 1 – 6</span>
                 </div>
 
-                <textarea id="input-keterangan" rows="2" placeholder="Catatan tambahan jika diperlukan..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200 dark:border-base-border focus:border-brand-blue text-xs sm:text-sm focus:outline-none transition"></textarea>
+                <div class="p-4 sm:p-5">
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="station-radio-grid"></div>
+                </div>
               </div>
 
-              <button type="submit" id="btn-submit-ups"
-                class="w-full py-3.5 px-5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 smooth-press">
-                <i data-lucide="check" class="w-4 h-4"></i>
-                <span id="btn-submit-ups-text">Simpan Data Station</span>
-              </button>
+              <!-- BLOK 2: PILIH / KETIK MEREK UPS -->
+              <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
+                <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-base-surface/80 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-brand-blue text-white font-mono text-[10px] font-bold">02</span>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Merek Perangkat UPS</h3>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Tap cepat atau ketik</span>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-3.5">
+                  <div id="brand-quick-grid" class="grid grid-cols-3 gap-2">
+                    <button type="button" data-brand="ICA" onclick="pickBrand('ICA')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">ICA</button>
+                    <button type="button" data-brand="APC" onclick="pickBrand('APC')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">APC</button>
+                    <button type="button" data-brand="GEAR" onclick="pickBrand('GEAR')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">GEAR</button>
+                    <button type="button" data-brand="WEARNES" onclick="pickBrand('WEARNES')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">WEARNES</button>
+                    <button type="button" data-brand="PROLINK" onclick="pickBrand('PROLINK')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">PROLINK</button>
+                    <button type="button" data-brand="EATON" onclick="pickBrand('EATON')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">EATON</button>
+                    <button type="button" data-brand="LAPLACE" onclick="pickBrand('LAPLACE')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">LAPLACE</button>
+                    <button type="button" data-brand="KENIKA" onclick="pickBrand('KENIKA')" class="brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border font-mono text-xs font-bold smooth-press">KENIKA</button>
+                    <button type="button" data-brand="TIDAK ADA" onclick="pickBrand('TIDAK ADA')" class="brand-pick-btn py-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 font-mono text-xs font-bold smooth-press">TIDAK ADA</button>
+                  </div>
+
+                  <div class="pt-2 border-t border-slate-100 dark:border-base-border">
+                    <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Nama Merek UPS Terpilih / Manual</label>
+                    <div class="relative">
+                      <i data-lucide="cpu" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                      <input type="text" id="input-merek-ups" required placeholder="Ketik atau pilih merek di atas..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200 dark:border-base-border focus:border-brand-blue text-xs sm:text-sm font-mono font-bold uppercase focus:outline-none transition" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BLOK 3: KONDISI PERANGKAT & CATATAN -->
+              <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
+                <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-base-surface/80 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-brand-blue text-white font-mono text-[10px] font-bold">03</span>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Kondisi Perangkat &amp; Catatan</h3>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Wajib pilih kondisi</span>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-4">
+                  <!-- Status 3 Kolom Jelas -->
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer smooth-press">
+                      <input type="radio" name="statusUps" value="Bagus" class="peer sr-only" checked />
+                      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-base-surface border-2 border-slate-200/80 dark:border-base-border peer-checked:bg-emerald-600 peer-checked:border-emerald-500 peer-checked:text-white text-center transition-all duration-150">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 mx-auto mb-1"></i>
+                        <div class="text-xs font-bold">Bagus</div>
+                        <div class="text-[10px] opacity-80">Normal</div>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer smooth-press">
+                      <input type="radio" name="statusUps" value="Rusak" class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-base-surface border-2 border-slate-200/80 dark:border-base-border peer-checked:bg-brand-red peer-checked:border-rose-400 peer-checked:text-white text-center transition-all duration-150">
+                        <i data-lucide="x-circle" class="w-5 h-5 mx-auto mb-1"></i>
+                        <div class="text-xs font-bold">Rusak</div>
+                        <div class="text-[10px] opacity-80">Drop / Mati</div>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer smooth-press">
+                      <input type="radio" name="statusUps" value="Tidak Ada" class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-base-surface border-2 border-slate-200/80 dark:border-base-border peer-checked:bg-amber-500 peer-checked:border-amber-400 peer-checked:text-white text-center transition-all duration-150">
+                        <i data-lucide="minus-circle" class="w-5 h-5 mx-auto mb-1"></i>
+                        <div class="text-xs font-bold">Tidak Ada</div>
+                        <div class="text-[10px] opacity-80">Kosong</div>
+                      </div>
+                    </label>
+                  </div>
+
+                  <!-- Kolom Keterangan Terpisah -->
+                  <div class="pt-3 border-t border-slate-100 dark:border-base-border space-y-2">
+                    <div class="flex items-center justify-between">
+                      <label class="text-xs font-bold text-slate-700 dark:text-slate-300">Keterangan Tambahan (Opsional)</label>
+                      <span class="text-[10px] text-slate-400">Tap chip untuk isi cepat</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" onclick="pickNote('Normal backup')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface hover:bg-slate-200/70 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Normal backup</button>
+                      <button type="button" onclick="pickNote('Baterai drop / tidak tahan')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface hover:bg-slate-200/70 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Baterai drop</button>
+                      <button type="button" onclick="pickNote('Mati total')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface hover:bg-slate-200/70 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Mati total</button>
+                      <button type="button" onclick="pickNote('Tidak ada UPS')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface hover:bg-slate-200/70 dark:hover:bg-base-hover border border-slate-200/80 dark:border-base-border text-[11px] font-medium text-slate-600 dark:text-slate-300 smooth-press">+ Tidak ada UPS</button>
+                    </div>
+
+                    <textarea id="input-keterangan" rows="2" placeholder="Catatan tambahan kondisi perangkat..."
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-base-bg border border-slate-200 dark:border-base-border focus:border-brand-blue text-xs sm:text-sm focus:outline-none transition"></textarea>
+                  </div>
+
+                  <!-- Tombol Simpan -->
+                  <button type="submit" id="btn-submit-ups"
+                    class="w-full py-3.5 px-5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm shadow-md shadow-brand-blue/20 flex items-center justify-center gap-2 smooth-press">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    <span id="btn-submit-ups-text">Simpan Data Station</span>
+                  </button>
+                </div>
+              </div>
+
             </form>
           </div>
 
-          <!-- Right Column: Reference & Sorted Store Stations -->
-          <div class="lg:col-span-5 space-y-5">
-
-            <!-- Standar Referensi UPS ICA -->
-            <div class="bg-white dark:bg-base-card rounded-2xl p-4 border border-slate-200/90 dark:border-base-border card-elevated">
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">REFERENSI</span>
-                  <h3 class="text-xs font-bold text-slate-800 dark:text-slate-200">UPS ICA 1200VA</h3>
-                </div>
-                <button type="button" onclick="pickBrand('ICA')" class="px-3 py-1 rounded-lg bg-blue-50 dark:bg-sky-950/60 text-brand-blue dark:text-sky-400 text-[11px] font-bold smooth-press">
-                  Pilih ICA
-                </button>
-              </div>
-
-              <div class="flex items-center gap-3.5 bg-slate-50 dark:bg-base-surface p-3 rounded-xl border border-slate-200/70 dark:border-base-border">
-                <div class="w-16 shrink-0 rounded-lg bg-white dark:bg-base-bg p-1.5 flex items-center justify-center">
-                  <svg class="w-full max-w-[54px] h-auto" viewBox="0 0 140 175" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="34" y="160" width="16" height="6" rx="2" fill="#0F172A"/>
-                    <rect x="90" y="160" width="16" height="6" rx="2" fill="#0F172A"/>
-                    <rect x="26" y="10" width="88" height="152" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
-                    <path d="M27 19C27 14.5817 30.5817 11 35 11H105C109.418 11 113 14.5817 113 19V38L70 68L27 38V19Z" fill="url(#goldGradTop)"/>
-                    <line x1="70" y1="68" x2="70" y2="122" stroke="#475569" stroke-width="1.5"/>
-                    <circle cx="70" cy="68" r="11" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
-                    <path d="M70 63V67M66.8 65.2C65.7 66.2 65 67.6 65 69.2C65 72 67.2 74.2 70 74.2C72.8 74.2 75 72 75 69.2C75 67.6 74.3 66.2 73.2 65.2" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round"/>
-                    <circle cx="70" cy="88" r="2.8" fill="#22C55E"/>
-                    <circle cx="70" cy="98" r="2.8" fill="#FACC15"/>
-                    <circle cx="70" cy="108" r="2.8" fill="#EF4444"/>
-                    <rect x="38" y="122" width="64" height="15" rx="3" fill="#FACC15"/>
-                    <text x="70" y="132" text-anchor="middle" fill="#0F172A" font-size="8" font-weight="800" font-family="sans-serif">ICA 1200VA</text>
-                    <rect x="32" y="142" width="76" height="19" rx="3" fill="url(#goldGradBot)"/>
-                    <defs>
-                      <linearGradient id="goldGradTop" x1="27" y1="11" x2="113" y2="68" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#F59E0B"/>
-                        <stop offset="0.5" stop-color="#D97706"/>
-                        <stop offset="1" stop-color="#B45309"/>
-                      </linearGradient>
-                      <linearGradient id="goldGradBot" x1="32" y1="142" x2="108" y2="161" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#D97706"/>
-                        <stop offset="1" stop-color="#92400E"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </div>
-                <div class="space-y-0.5">
-                  <div class="text-xs font-bold">ICA 1200VA (CT / CE Series)</div>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Bodi hitam dengan aksen emas V di bagian depan dan label <b>ICA 1200VA</b>.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Daftar Station Terinput (Urut Station 1–6) -->
+          <!-- Right Column: Sorted Store Stations (Tanpa Contoh UPS) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-20">
             <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
-              <div class="p-4 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between">
+              <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 dark:bg-base-surface/80 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between">
                 <div>
-                  <h3 id="store-history-title" class="text-sm font-bold">Station Terinput</h3>
-                  <p class="text-[11px] text-slate-400">Tersusun otomatis Station 1 – 6</p>
+                  <h3 id="store-history-title" class="text-sm font-bold text-slate-900 dark:text-white">Station Terinput</h3>
+                  <p id="store-history-subtitle" class="text-[11px] text-slate-400">Tersusun otomatis Station 1 – 6</p>
                 </div>
-                <span id="store-entry-count" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-base-surface text-slate-700 dark:text-slate-200 font-mono text-xs font-bold tabular">
+                <span id="store-entry-count" class="px-2.5 py-1 rounded-lg bg-brand-blue/10 text-brand-blue dark:text-sky-400 font-mono text-xs font-bold tabular">
                   0/6 Unit
                 </span>
               </div>
 
               <div id="store-history-list" class="divide-y divide-slate-200/70 dark:divide-base-border">
-                <div class="py-8 text-center text-xs text-slate-400">Belum ada data diinput.</div>
+                <div class="py-10 text-center text-xs text-slate-400">Belum ada data diinput.</div>
               </div>
             </div>
-
           </div>
+
         </div>
       </section>
 
@@ -757,9 +751,7 @@
       <section id="section-settings" class="hidden space-y-5 animate-reveal stagger-1">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-          <!-- Left Settings Column -->
           <div class="lg:col-span-5 space-y-5">
-            <!-- Tambah Toko -->
             <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border card-elevated">
               <h3 class="text-sm font-bold mb-1">Tambah Toko Baru</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mb-3.5">
@@ -781,7 +773,6 @@
               </form>
             </div>
 
-            <!-- Import Massal Excel -->
             <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border card-elevated">
               <h3 class="text-sm font-bold mb-1">Import Massal dari Excel</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
@@ -796,7 +787,6 @@
               </button>
             </div>
 
-            <!-- Keamanan, Backup & Reset -->
             <div class="bg-white dark:bg-base-card rounded-2xl p-5 border border-slate-200/90 dark:border-base-border card-elevated space-y-4">
               <h3 class="text-sm font-bold">Keamanan, Backup &amp; Reset</h3>
               <form onsubmit="handleUpdateAdminCreds(event)" class="space-y-2.5">
@@ -832,7 +822,6 @@
             </div>
           </div>
 
-          <!-- Right Master Store List -->
           <div class="lg:col-span-7 bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between gap-2">
               <div>
@@ -896,7 +885,7 @@
     <div style="border-bottom: 2px solid #e2e8f0; padding-bottom: 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end;">
       <div>
         <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #0066CC; text-transform: uppercase;">
-          EDP &amp; IT SUPPORT INDOMARET · AREA EDP OPR ILMAN
+          EDP &amp; IT SUPPORT INDOMARET · AREA OPR ILMAN
         </div>
         <div style="font-size: 24px; font-weight: 800; color: #090A0D; margin-top: 4px;">
           LAPORAN PENDATAAN UPS TOKO (REKAP PER TOKO)
@@ -947,7 +936,7 @@
     </table>
 
     <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #64748b;">
-      <span>DATA TERURUT &amp; SEJAJAR PER TOKO (STATION 1 – 6)</span>
+      <span>DATA TERURUT &amp; SEJAJAR PER TOKO</span>
       <span>EDP | IT SUPPORT — AREA EDP OPR ILMAN</span>
     </div>
   </div>
@@ -978,6 +967,79 @@
     }
 
     // =========================================================================
+    // JUMLAH STATION DINAMIS PER TOKO (1 - 6 STATION)
+    // =========================================================================
+    function getStationList(count) {
+      const n = Math.min(6, Math.max(1, parseInt(count, 10) || 6));
+      return Array.from({ length: n }, (_, i) => `Station ${i + 1}`);
+    }
+
+    function getStoreStationCount(kodeToko, fallbackItems = null) {
+      const kode = String(kodeToko || "").trim().toUpperCase();
+      const saved = kode ? parseInt(localStorage.getItem(`edp_station_count_${kode}`), 10) : NaN;
+      if (!isNaN(saved) && saved >= 1 && saved <= 6) {
+        return saved;
+      }
+      const items = fallbackItems || (kode ? allUpsData.filter(d => d.kodeToko === kode) : []);
+      if (items.length > 0) {
+        const maxSt = Math.max(...items.map(d => getStationNumber(d.station)));
+        if (maxSt >= 1 && maxSt <= 6) return 6;
+      }
+      return 6;
+    }
+
+    function setStoreStationCount(count) {
+      const n = Math.min(6, Math.max(1, parseInt(count, 10) || 6));
+      const targetKode = getActiveTargetKode();
+      if (targetKode) {
+        localStorage.setItem(`edp_station_count_${targetKode}`, String(n));
+      }
+
+      renderStationCountSelector();
+      renderStationRadios();
+      updateUserWelcomeProgress();
+      renderStoreHistory();
+
+      if (currentSession && currentSession.role === "admin") {
+        renderAdminGroupedData();
+      }
+
+      showSystemNotification({
+        badge: targetKode || "STATION",
+        title: `Jumlah Station Diatur: ${n} Station`,
+        message: `Daftar input dan progres disesuaikan menjadi Station 1 sampai ${n}.`,
+        duration: 2400
+      });
+    }
+
+    function renderStationCountSelector() {
+      const container = document.getElementById("station-count-selector");
+      const badgeLabel = document.getElementById("station-count-active-label");
+      const rangeBadge = document.getElementById("step1-station-range-badge");
+      if (!container) return;
+
+      const targetKode = getActiveTargetKode();
+      const activeCount = getStoreStationCount(targetKode);
+
+      if (badgeLabel) badgeLabel.textContent = `${activeCount} Station`;
+      if (rangeBadge) rangeBadge.textContent = activeCount === 1 ? "Station 1" : `Station 1 – ${activeCount}`;
+
+      container.innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
+        const isSelected = num === activeCount;
+        return `
+          <button type="button" onclick="setStoreStationCount(${num})"
+            class="py-2 rounded-xl font-mono text-xs font-bold border transition-all duration-150 smooth-press ${
+              isSelected
+                ? "bg-brand-blue border-brand-blue text-white shadow-sm"
+                : "bg-slate-50 dark:bg-base-bg border-slate-200 dark:border-base-border text-slate-600 dark:text-slate-300 hover:border-brand-blue/50"
+            }">
+            ${num}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
     // CUSTOM SLIDE-IN NOTIFICATION & SOFT CHIME AUDIO
     // =========================================================================
     function playNotificationChime() {
@@ -987,7 +1049,7 @@
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
 
-        const notes = [587.33, 880]; // D5 -> A5 clean harmonic interval
+        const notes = [587.33, 880];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1003,9 +1065,7 @@
           osc.start(now + idx * 0.09);
           osc.stop(now + idx * 0.09 + 0.34);
         });
-      } catch (e) {
-        // Ignore if browser blocks audio
-      }
+      } catch (e) {}
     }
 
     function showSystemNotification({ title, message, badge = "", timeText = "", duration = 4800, playSound = false }) {
@@ -1081,12 +1141,13 @@
           playSound: true
         });
       } else {
+        const stCount = getStoreStationCount(currentSession.kodeToko);
         const myItems = allUpsData.filter(d => d.kodeToko === currentSession.kodeToko);
         const filledCount = new Set(myItems.map(d => d.station)).size;
         showSystemNotification({
           badge: currentSession.kodeToko,
           title: `${greeting}, Tim ${currentSession.namaToko}`,
-          message: `Login berhasil. Progres pelaporan toko Anda saat ini ${filledCount} dari 6 station.`,
+          message: `Login berhasil. Progres pelaporan toko Anda saat ini ${filledCount} dari ${stCount} station.`,
           timeText: timeStamp,
           duration: 5200,
           playSound: true
@@ -1135,13 +1196,16 @@
       updateClockAndGreeting();
       setInterval(updateClockAndGreeting, 1000);
 
+      renderStationCountSelector();
       renderStationRadios("Station 1");
       lucide.createIcons();
       updateThemeIcons();
       updateServerStatusIndicators();
 
       document.getElementById("input-merek-ups").addEventListener("input", (e) => {
-        if (e.target.value.trim().toUpperCase() === "TIDAK ADA") {
+        const val = e.target.value.trim().toUpperCase();
+        highlightBrandButton(val);
+        if (val === "TIDAK ADA") {
           const r = document.querySelector('input[name="statusUps"][value="Tidak Ada"]');
           if (r) r.checked = true;
         }
@@ -1151,7 +1215,10 @@
         radio.addEventListener("change", (e) => {
           if (e.target.value === "Tidak Ada") {
             const brandInput = document.getElementById("input-merek-ups");
-            if (!brandInput.value.trim()) brandInput.value = "TIDAK ADA";
+            if (!brandInput.value.trim()) {
+              brandInput.value = "TIDAK ADA";
+              highlightBrandButton("TIDAK ADA");
+            }
           }
         });
       });
@@ -1330,7 +1397,7 @@
       if (currentSession.role === "admin") {
         badge.textContent = "ADMIN EDP";
         document.getElementById("app-greeting-name").textContent = "Admin EDP — Area OPR Ilman";
-        document.getElementById("app-greeting-desc").textContent = "Pantau kesiapan perangkat UPS seluruh toko secara teratur dari Station 1 sampai 6.";
+        document.getElementById("app-greeting-desc").textContent = "Pantau kesiapan perangkat UPS seluruh toko secara teratur sesuai jumlah station masing-masing toko.";
         document.getElementById("user-progress-pill").classList.add("hidden");
         document.getElementById("user-station-strip-wrapper").classList.add("hidden");
 
@@ -1344,7 +1411,7 @@
         badge.textContent = currentSession.kodeToko;
         document.getElementById("page-title").textContent = currentSession.namaToko;
         document.getElementById("app-greeting-name").textContent = `Tim Toko ${currentSession.namaToko} (${currentSession.kodeToko})`;
-        document.getElementById("app-greeting-desc").textContent = "Silakan laporkan kondisi UPS Station 1 sampai 6. Pilih Tidak Ada jika station belum memakai UPS.";
+        document.getElementById("app-greeting-desc").textContent = "Atur jumlah station di toko Anda (1–6), lalu laporkan kondisi UPS tiap station.";
         document.getElementById("user-progress-pill").classList.remove("hidden");
         document.getElementById("user-station-strip-wrapper").classList.remove("hidden");
 
@@ -1359,6 +1426,7 @@
         document.getElementById("store-lock-badge").innerHTML = `<i data-lucide="lock" class="w-3 h-3"></i> Terkunci`;
       }
 
+      renderStationCountSelector();
       updateClockAndGreeting();
       lucide.createIcons();
       await syncAllData(false);
@@ -1395,6 +1463,7 @@
       }
 
       if (tab === "input") {
+        renderStationCountSelector();
         renderStationRadios();
         renderStoreHistory();
       }
@@ -1416,7 +1485,7 @@
     }
 
     // =========================================================================
-    // PENGURUTAN & PENGELOMPOKAN PER TOKO (STATION 1 - 6 SEJAJAR)
+    // PENGURUTAN & PENGELOMPOKAN PER TOKO (SEJAJAR SESUAI JUMLAH STATION)
     // =========================================================================
     function getStationNumber(stationStr) {
       const match = String(stationStr || "").match(/\d+/);
@@ -1479,6 +1548,7 @@
             String(a.kodeToko || "").localeCompare(String(b.kodeToko || ""), "id", { sensitivity: "base" })
           );
 
+          renderStationCountSelector();
           renderStationRadios();
           renderStoreHistory();
           updateUserWelcomeProgress();
@@ -1509,11 +1579,15 @@
 
     function updateUserWelcomeProgress() {
       if (!currentSession || currentSession.role !== "user") return;
-      const myItems = allUpsData.filter(d => d.kodeToko === currentSession.kodeToko);
-      const uniqueStations = new Set(myItems.map(d => d.station)).size;
-      const pct = Math.round((uniqueStations / 6) * 100);
+      const stCount = getStoreStationCount(currentSession.kodeToko);
+      const stations = getStationList(stCount);
+      const validSet = new Set(stations);
 
-      document.getElementById("welcome-progress-text").textContent = `${uniqueStations} / 6 Station`;
+      const myItems = allUpsData.filter(d => d.kodeToko === currentSession.kodeToko);
+      const filledInScope = new Set(myItems.map(d => d.station).filter(st => validSet.has(st))).size;
+      const pct = Math.min(100, Math.round((filledInScope / stCount) * 100));
+
+      document.getElementById("welcome-progress-text").textContent = `${filledInScope} / ${stCount} Station`;
       const pctTag = document.getElementById("user-station-complete-tag");
       if (pctTag) pctTag.textContent = `${pct}% Selesai`;
 
@@ -1523,14 +1597,13 @@
       const bySt = {};
       myItems.forEach(item => { bySt[item.station] = item; });
 
-      const stations = ["Station 1", "Station 2", "Station 3", "Station 4", "Station 5", "Station 6"];
       strip.innerHTML = stations.map((st, idx) => {
         const rec = bySt[st];
         if (!rec) {
           return `
             <button type="button" onclick="selectUserStationFromStrip('${st}')"
-              class="py-2 px-1 rounded-xl border border-dashed border-slate-200 dark:border-base-border bg-slate-50/70 dark:bg-base-surface/60 text-center smooth-press">
-              <div class="font-mono text-[10px] font-bold text-slate-400">ST ${idx + 1}</div>
+              class="py-2.5 px-1.5 rounded-xl border border-dashed border-slate-200 dark:border-base-border bg-slate-50/70 dark:bg-base-surface/60 hover:border-brand-blue/50 text-center smooth-press">
+              <div class="font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">ST ${idx + 1}</div>
               <div class="text-[9px] text-slate-400 mt-0.5">Kosong</div>
             </button>
           `;
@@ -1547,7 +1620,7 @@
         }
         return `
           <button type="button" onclick="editUpsItem('${rec.id}')"
-            class="py-2 px-1 rounded-xl border ${cls} text-center smooth-press">
+            class="py-2.5 px-1.5 rounded-xl border ${cls} text-center smooth-press">
             <div class="font-mono text-[10px] font-bold">ST ${idx + 1}</div>
             <div class="text-[9px] font-semibold truncate mt-0.5">${lbl}</div>
           </button>
@@ -1568,7 +1641,8 @@
 
     function getNextUnfilledStation() {
       const targetKode = getActiveTargetKode();
-      const stations = ["Station 1", "Station 2", "Station 3", "Station 4", "Station 5", "Station 6"];
+      const stCount = getStoreStationCount(targetKode);
+      const stations = getStationList(stCount);
       if (!targetKode) return "Station 1";
       const filled = new Set(allUpsData.filter(d => d.kodeToko === targetKode).map(d => d.station));
       return stations.find(st => !filled.has(st)) || "Station 1";
@@ -1578,23 +1652,29 @@
       const grid = document.getElementById("station-radio-grid");
       if (!grid) return;
 
-      const currentChecked = forceCheckedStation || document.querySelector('input[name="station"]:checked')?.value || "Station 1";
       const targetKode = getActiveTargetKode();
+      const stCount = getStoreStationCount(targetKode);
+      const stations = getStationList(stCount);
+
+      let currentChecked = forceCheckedStation || document.querySelector('input[name="station"]:checked')?.value || "Station 1";
+      if (!stations.includes(currentChecked)) {
+        currentChecked = getNextUnfilledStation();
+      }
+
       const filledStations = new Set(
         allUpsData.filter(d => d.kodeToko === targetKode).map(d => d.station)
       );
 
-      const stations = ["Station 1", "Station 2", "Station 3", "Station 4", "Station 5", "Station 6"];
       grid.innerHTML = stations.map(st => {
         const isDone = filledStations.has(st);
         const isChecked = st === currentChecked ? "checked" : "";
         return `
           <label class="cursor-pointer smooth-press">
             <input type="radio" name="station" value="${st}" class="peer sr-only" ${isChecked} />
-            <div class="py-2.5 px-2 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border text-center peer-checked:bg-brand-blue peer-checked:border-brand-blue peer-checked:text-white transition-all duration-150 flex flex-col items-center justify-center gap-0.5">
+            <div class="py-3 px-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border-2 border-slate-200/80 dark:border-base-border text-center peer-checked:bg-brand-blue peer-checked:border-brand-blue peer-checked:text-white transition-all duration-150 flex flex-col items-center justify-center gap-0.5">
               <span class="text-xs font-mono font-bold">${st}</span>
               ${isDone
-                ? `<span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 peer-checked:text-blue-100">Terisi</span>`
+                ? `<span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 peer-checked:text-blue-100">Terisi ✓</span>`
                 : `<span class="text-[10px] text-slate-400 peer-checked:text-blue-100">Kosong</span>`
               }
             </div>
@@ -1623,13 +1703,32 @@
       const store = masterStores.find(s => s.kodeToko === kode);
       document.getElementById("display-kode-toko").value = store ? store.kodeToko : "";
       document.getElementById("display-nama-toko").value = store ? store.namaToko : "";
+      renderStationCountSelector();
       renderStationRadios(getNextUnfilledStation());
       renderStoreHistory();
+    }
+
+    function highlightBrandButton(brandName) {
+      const upper = String(brandName || "").trim().toUpperCase();
+      document.querySelectorAll(".brand-pick-btn").forEach(btn => {
+        const b = btn.getAttribute("data-brand");
+        const isMatch = b === upper;
+        if (b === "TIDAK ADA") {
+          btn.className = isMatch
+            ? "brand-pick-btn py-2.5 rounded-xl bg-amber-500 border border-amber-500 text-white font-mono text-xs font-bold shadow-sm smooth-press"
+            : "brand-pick-btn py-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 font-mono text-xs font-bold smooth-press";
+        } else {
+          btn.className = isMatch
+            ? "brand-pick-btn py-2.5 rounded-xl bg-brand-blue border border-brand-blue text-white font-mono text-xs font-bold shadow-sm smooth-press"
+            : "brand-pick-btn py-2.5 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200 dark:border-base-border text-slate-700 dark:text-slate-200 font-mono text-xs font-bold smooth-press";
+        }
+      });
     }
 
     function pickBrand(brand) {
       const input = document.getElementById("input-merek-ups");
       input.value = brand;
+      highlightBrandButton(brand);
       if (brand === "TIDAK ADA") {
         const r = document.querySelector('input[name="statusUps"][value="Tidak Ada"]');
         if (r) r.checked = true;
@@ -1727,12 +1826,20 @@
         document.getElementById("select-kode-toko").value = item.kodeToko;
       }
 
+      const stNum = getStationNumber(item.station);
+      const currentCount = getStoreStationCount(item.kodeToko);
+      if (stNum > currentCount && stNum <= 6) {
+        localStorage.setItem(`edp_station_count_${item.kodeToko}`, String(stNum));
+      }
+
       document.getElementById("edit-ups-id").value = item.id;
       document.getElementById("display-kode-toko").value = item.kodeToko;
       document.getElementById("display-nama-toko").value = item.namaToko;
       document.getElementById("input-merek-ups").value = item.merekUps;
+      highlightBrandButton(item.merekUps);
       document.getElementById("input-keterangan").value = item.keterangan === "-" ? "" : item.keterangan;
 
+      renderStationCountSelector();
       renderStationRadios(item.station);
 
       const statusRadio = document.querySelector(`input[name="statusUps"][value="${item.statusUps}"]`);
@@ -1759,11 +1866,12 @@
     function resetUpsForm(autoNext = false) {
       document.getElementById("edit-ups-id").value = "";
       document.getElementById("input-merek-ups").value = "";
+      highlightBrandButton("");
       document.getElementById("input-keterangan").value = "";
       const nextStation = autoNext ? getNextUnfilledStation() : "Station 1";
       renderStationRadios(nextStation);
       document.querySelector('input[name="statusUps"][value="Bagus"]').checked = true;
-      document.getElementById("form-heading").textContent = "Input Data UPS";
+      document.getElementById("form-heading").textContent = "Identitas & Jumlah Station Toko";
       document.getElementById("btn-submit-ups-text").textContent = "Simpan Data Station";
       document.getElementById("btn-cancel-edit").classList.add("hidden");
 
@@ -2026,11 +2134,16 @@
         countByStore[item.kodeToko] = (countByStore[item.kodeToko] || 0) + 1;
       });
 
-      const enriched = masterStores.map(s => ({
-        ...s,
-        upsCount: countByStore[s.kodeToko] || 0,
-        hasSubmitted: (countByStore[s.kodeToko] || 0) > 0
-      }));
+      const enriched = masterStores.map(s => {
+        const stCount = getStoreStationCount(s.kodeToko);
+        const upsCount = countByStore[s.kodeToko] || 0;
+        return {
+          ...s,
+          stCount,
+          upsCount,
+          hasSubmitted: upsCount > 0
+        };
+      });
 
       const totalStores = enriched.length;
       const submittedCount = enriched.filter(s => s.hasSubmitted).length;
@@ -2064,7 +2177,7 @@
                 <div class="flex items-center gap-1.5">
                   <span class="font-mono font-bold text-sm text-brand-blue dark:text-sky-400">${escapeHtml(s.kodeToko)}</span>
                   ${s.hasSubmitted
-                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">${s.upsCount}/6 Unit</span>`
+                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">${s.upsCount}/${s.stCount} Unit</span>`
                     : `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-300 text-[10px] font-bold">Belum</span>`
                   }
                 </div>
@@ -2161,7 +2274,7 @@
     }
 
     // =========================================================================
-    // RENDER DATA SEJAJAR PER TOKO (ALIGNED 6-STATION MATRIX + DETAIL)
+    // RENDER DATA SEJAJAR PER TOKO (DINAMIS SESUAI JUMLAH STATION TOKO)
     // =========================================================================
     function getStatusBadgeHtml(status) {
       const s = status.toLowerCase();
@@ -2222,9 +2335,12 @@
         return;
       }
 
-      const stations = ["Station 1", "Station 2", "Station 3", "Station 4", "Station 5", "Station 6"];
-
       container.innerHTML = groups.map(group => {
+        const prefCount = getStoreStationCount(group.kodeToko, group.items);
+        const maxExistingSt = Math.max(...group.items.map(i => getStationNumber(i.station)), 1);
+        const storeStCount = Math.min(6, Math.max(prefCount, maxExistingSt));
+        const stations = getStationList(storeStCount);
+
         const matrixCells = stations.map((stName, idx) => {
           const item = group.byStation[stName];
           const shortLabel = `ST ${idx + 1}`;
@@ -2299,7 +2415,7 @@
 
               <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0">
                 <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-base-surface text-slate-600 dark:text-slate-300 font-mono tabular">
-                  ${group.items.length}/6
+                  ${group.items.length}/${storeStCount}
                 </span>
                 ${group.bagus ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${group.bagus} Bagus</span>` : ""}
                 ${group.rusak ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-brand-red">${group.rusak} Rusak</span>` : ""}
@@ -2325,30 +2441,36 @@
       const targetKode = getActiveTargetKode();
       const container = document.getElementById("store-history-list");
       const title = document.getElementById("store-history-title");
+      const subtitle = document.getElementById("store-history-subtitle");
       const countBadge = document.getElementById("store-entry-count");
+
+      const stCount = getStoreStationCount(targetKode);
+      if (subtitle) {
+        subtitle.textContent = stCount === 1 ? "Tersusun otomatis Station 1" : `Tersusun otomatis Station 1 – ${stCount}`;
+      }
 
       if (!targetKode) {
         title.textContent = "Station Terinput";
-        countBadge.textContent = "0/6 Unit";
-        container.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Pilih Kode Toko terlebih dahulu.</div>`;
+        countBadge.textContent = `0/${stCount} Unit`;
+        container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Pilih Kode Toko terlebih dahulu.</div>`;
         return;
       }
 
       const items = sortUpsRecords(allUpsData.filter(d => d.kodeToko === targetKode));
       title.textContent = `Data UPS · ${targetKode}`;
-      countBadge.textContent = `${items.length}/6 Unit`;
+      countBadge.textContent = `${items.length}/${stCount} Unit`;
 
       if (items.length === 0) {
-        container.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Belum ada data station untuk ${escapeHtml(targetKode)}.</div>`;
+        container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Belum ada data station untuk ${escapeHtml(targetKode)}.</div>`;
         return;
       }
 
       container.innerHTML = items.map(item => `
-        <div class="p-3.5 sm:p-4 flex items-center justify-between gap-3">
+        <div class="p-3.5 sm:px-5 flex items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-base-surface/40 transition">
           <div class="min-w-0 space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-mono font-bold text-xs text-brand-blue dark:text-sky-400">${escapeHtml(item.station)}</span>
-              <span class="text-xs font-mono font-bold">· ${escapeHtml(item.merekUps)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-brand-blue/10 font-mono font-bold text-xs text-brand-blue dark:text-sky-400">${escapeHtml(item.station)}</span>
+              <span class="text-xs font-mono font-bold">${escapeHtml(item.merekUps)}</span>
               ${getStatusBadgeHtml(item.statusUps)}
             </div>
             ${item.keterangan !== "-" ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.keterangan)}</p>` : ""}

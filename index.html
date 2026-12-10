@@ -335,7 +335,7 @@
           <div class="flex items-center justify-between sm:justify-end gap-3 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-base-border shrink-0">
             <div id="user-progress-pill" class="hidden px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-left sm:text-right">
               <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Progres Toko</div>
-              <div id="welcome-progress-text" class="text-sm font-bold font-mono tabular text-brand-blue dark:text-sky-400">0 / 6 Station</div>
+              <div id="welcome-progress-text" class="text-sm font-bold font-mono tabular text-brand-blue dark:text-sky-400">Pilih Jml Station</div>
             </div>
 
             <div class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-base-surface border border-slate-200/80 dark:border-base-border text-right">
@@ -356,8 +356,8 @@
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               Status Station Toko (Ketuk kotak untuk isi / ubah)
             </span>
-            <span id="user-station-complete-tag" class="text-[11px] font-mono font-bold text-brand-blue dark:text-sky-400">
-              0% Selesai
+            <span id="user-station-complete-tag" class="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400">
+              Belum diatur
             </span>
           </div>
           <div id="user-station-strip" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-2"></div>
@@ -538,7 +538,7 @@
             <form id="ups-form" onsubmit="handleSaveUps(event)" class="space-y-4">
               <input type="hidden" id="edit-ups-id" value="" />
 
-              <!-- BLOK A: IDENTITAS TOKO & PILIHAN JUMLAH STATION -->
+              <!-- BLOK A: IDENTITAS TOKO & PILIHAN JUMLAH STATION (WAJIB) -->
               <div class="bg-white dark:bg-base-card rounded-2xl border border-slate-200/90 dark:border-base-border card-elevated overflow-hidden">
                 <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-base-surface/80 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
@@ -581,20 +581,20 @@
                     </div>
                   </div>
 
-                  <!-- Pemilih Jumlah Station di Toko (1 - 6) -->
-                  <div class="pt-3 border-t border-slate-100 dark:border-base-border">
+                  <!-- Pemilih Jumlah Station di Toko (1 - 6) WAJIB -->
+                  <div id="station-count-box" class="pt-3 border-t border-slate-100 dark:border-base-border rounded-xl transition-all duration-200">
                     <div class="flex items-center justify-between mb-2">
                       <label class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                         <i data-lucide="sliders" class="w-3.5 h-3.5 text-brand-blue dark:text-sky-400"></i>
-                        <span>Jumlah Station di Toko Ini</span>
+                        <span>Jumlah Station di Toko Ini <span class="text-brand-red font-extrabold">*</span></span>
                       </label>
-                      <span id="station-count-active-label" class="px-2 py-0.5 rounded-md bg-brand-blue/10 text-brand-blue dark:text-sky-400 font-mono text-[11px] font-bold">
-                        6 Station
+                      <span id="station-count-active-label" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono text-[11px] font-bold">
+                        Wajib Pilih
                       </span>
                     </div>
                     <div id="station-count-selector" class="grid grid-cols-6 gap-1.5 sm:gap-2"></div>
-                    <p class="text-[11px] text-slate-400 mt-1.5">
-                      Pilih total station yang ada di toko (1 sampai 6). Kolom station di bawah akan langsung menyesuaikan.
+                    <p id="station-count-helper" class="text-[11px] text-amber-600 dark:text-amber-400 font-medium mt-1.5">
+                      Wajib pilih berapa total station yang ada di toko (1 sampai 6) sebelum memilih nomor station.
                     </p>
                   </div>
                 </div>
@@ -607,7 +607,7 @@
                     <span class="px-2 py-0.5 rounded-md bg-brand-blue text-white font-mono text-[10px] font-bold">01</span>
                     <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Pilih Nomor Station</h3>
                   </div>
-                  <span id="step1-station-range-badge" class="text-[11px] font-mono font-semibold text-slate-400">Station 1 – 6</span>
+                  <span id="step1-station-range-badge" class="text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400">Wajib pilih jumlah station</span>
                 </div>
 
                 <div class="p-4 sm:p-5">
@@ -727,10 +727,10 @@
               <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 dark:bg-base-surface/80 border-b border-slate-200/80 dark:border-base-border flex items-center justify-between">
                 <div>
                   <h3 id="store-history-title" class="text-sm font-bold text-slate-900 dark:text-white">Station Terinput</h3>
-                  <p id="store-history-subtitle" class="text-[11px] text-slate-400">Tersusun otomatis Station 1 – 6</p>
+                  <p id="store-history-subtitle" class="text-[11px] text-slate-400">Pilih jumlah station toko terlebih dahulu</p>
                 </div>
                 <span id="store-entry-count" class="px-2.5 py-1 rounded-lg bg-brand-blue/10 text-brand-blue dark:text-sky-400 font-mono text-xs font-bold tabular">
-                  0/6 Unit
+                  0 Unit
                 </span>
               </div>
 
@@ -1121,11 +1121,18 @@
     }
 
     // =========================================================================
-    // JUMLAH STATION DINAMIS PER TOKO (1 - 6 STATION)
+    // JUMLAH STATION DINAMIS & WAJIB DIPILIH PER TOKO (1 - 6 STATION)
     // =========================================================================
     function getStationList(count) {
       const n = Math.min(6, Math.max(1, parseInt(count, 10) || 6));
       return Array.from({ length: n }, (_, i) => `Station ${i + 1}`);
+    }
+
+    function hasSelectedStationCount(kodeToko) {
+      const kode = String(kodeToko || "").trim().toUpperCase();
+      if (!kode) return false;
+      const saved = parseInt(localStorage.getItem(`edp_station_count_${kode}`), 10);
+      return !isNaN(saved) && saved >= 1 && saved <= 6;
     }
 
     function getStoreStationCount(kodeToko, fallbackItems = null) {
@@ -1137,17 +1144,30 @@
       const items = fallbackItems || (kode ? allUpsData.filter(d => d.kodeToko === kode) : []);
       if (items.length > 0) {
         const maxSt = Math.max(...items.map(d => getStationNumber(d.station)));
-        if (maxSt >= 1 && maxSt <= 6) return 6;
+        if (maxSt >= 1 && maxSt <= 6) return maxSt;
       }
       return 6;
     }
 
+    function focusStationCountBox() {
+      const box = document.getElementById("station-count-box");
+      if (!box) return;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      box.classList.add("ring-2", "ring-amber-500", "p-2.5", "bg-amber-500/5");
+      setTimeout(() => {
+        box.classList.remove("ring-2", "ring-amber-500", "p-2.5", "bg-amber-500/5");
+      }, 2200);
+    }
+
     function setStoreStationCount(count) {
-      const n = Math.min(6, Math.max(1, parseInt(count, 10) || 6));
       const targetKode = getActiveTargetKode();
-      if (targetKode) {
-        localStorage.setItem(`edp_station_count_${targetKode}`, String(n));
+      if (!targetKode) {
+        Swal.fire("Pilih Toko", "Silakan pilih Kode Toko terlebih dahulu sebelum menentukan jumlah station.", "warning");
+        return;
       }
+
+      const n = Math.min(6, Math.max(1, parseInt(count, 10) || 6));
+      localStorage.setItem(`edp_station_count_${targetKode}`, String(n));
 
       renderStationCountSelector();
       renderStationRadios();
@@ -1159,7 +1179,7 @@
       }
 
       showSystemNotification({
-        badge: targetKode || "STATION",
+        badge: targetKode,
         title: `Jumlah Station Diatur: ${n} Station`,
         message: `Daftar input dan progres disesuaikan menjadi Station 1 sampai ${n}.`,
         duration: 2400
@@ -1169,23 +1189,52 @@
     function renderStationCountSelector() {
       const container = document.getElementById("station-count-selector");
       const badgeLabel = document.getElementById("station-count-active-label");
-      const rangeBadge = document.getElementById("step1-station-range-badge");
+      const helperEl = document.getElementById("station-count-helper");
       if (!container) return;
 
       const targetKode = getActiveTargetKode();
-      const activeCount = getStoreStationCount(targetKode);
+      const isChosen = hasSelectedStationCount(targetKode);
+      const activeCount = isChosen ? getStoreStationCount(targetKode) : null;
 
-      if (badgeLabel) badgeLabel.textContent = `${activeCount} Station`;
-      if (rangeBadge) rangeBadge.textContent = activeCount === 1 ? "Station 1" : `Station 1 – ${activeCount}`;
+      if (!targetKode) {
+        if (badgeLabel) {
+          badgeLabel.textContent = "Pilih Toko Dulu";
+          badgeLabel.className = "px-2 py-0.5 rounded-md bg-slate-100 dark:bg-base-surface text-slate-500 dark:text-slate-400 font-mono text-[11px] font-bold";
+        }
+        if (helperEl) {
+          helperEl.textContent = "Pilih Kode Toko terlebih dahulu, lalu tentukan jumlah station di toko (1 sampai 6).";
+          helperEl.className = "text-[11px] text-slate-400 mt-1.5";
+        }
+      } else if (!isChosen) {
+        if (badgeLabel) {
+          badgeLabel.textContent = "Wajib Pilih";
+          badgeLabel.className = "px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono text-[11px] font-bold";
+        }
+        if (helperEl) {
+          helperEl.textContent = "Wajib pilih berapa total station yang ada di toko (1 sampai 6) sebelum memilih nomor station.";
+          helperEl.className = "text-[11px] text-amber-600 dark:text-amber-400 font-medium mt-1.5";
+        }
+      } else {
+        if (badgeLabel) {
+          badgeLabel.textContent = `${activeCount} Station`;
+          badgeLabel.className = "px-2 py-0.5 rounded-md bg-brand-blue/10 text-brand-blue dark:text-sky-400 font-mono text-[11px] font-bold";
+        }
+        if (helperEl) {
+          helperEl.textContent = `Toko diatur memiliki ${activeCount} station. Klik angka lain jika jumlah station berbeda.`;
+          helperEl.className = "text-[11px] text-slate-400 mt-1.5";
+        }
+      }
 
       container.innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
-        const isSelected = num === activeCount;
+        const isSelected = isChosen && num === activeCount;
         return `
           <button type="button" onclick="setStoreStationCount(${num})"
             class="py-2 rounded-xl font-mono text-xs font-bold border transition-all duration-150 smooth-press ${
               isSelected
                 ? "bg-brand-blue border-brand-blue text-white shadow-sm"
-                : "bg-slate-50 dark:bg-base-bg border-slate-200 dark:border-base-border text-slate-600 dark:text-slate-300 hover:border-brand-blue/50"
+                : !isChosen && targetKode
+                  ? "bg-amber-50/50 dark:bg-base-bg border-amber-300/70 dark:border-amber-700/60 text-slate-700 dark:text-slate-200 hover:border-brand-blue"
+                  : "bg-slate-50 dark:bg-base-bg border-slate-200 dark:border-base-border text-slate-600 dark:text-slate-300 hover:border-brand-blue/50"
             }">
             ${num}
           </button>
@@ -1295,13 +1344,17 @@
           playSound: true
         });
       } else {
+        const isChosen = hasSelectedStationCount(currentSession.kodeToko);
         const stCount = getStoreStationCount(currentSession.kodeToko);
         const myItems = allUpsData.filter(d => d.kodeToko === currentSession.kodeToko);
         const filledCount = new Set(myItems.map(d => d.station)).size;
+        const msg = isChosen
+          ? `Login berhasil. Progres pelaporan toko Anda saat ini ${filledCount} dari ${stCount} station.`
+          : `Login berhasil. Silakan pilih Jumlah Station di Toko Ini (1–6) terlebih dahulu untuk memulai input.`;
         showSystemNotification({
           badge: currentSession.kodeToko,
           title: `${greeting}, Tim ${currentSession.namaToko}`,
-          message: `Login berhasil. Progres pelaporan toko Anda saat ini ${filledCount} dari ${stCount} station.`,
+          message: msg,
           timeText: timeStamp,
           duration: 5200,
           playSound: true
@@ -1565,7 +1618,7 @@
         badge.textContent = currentSession.kodeToko;
         document.getElementById("page-title").textContent = currentSession.namaToko;
         document.getElementById("app-greeting-name").textContent = `Tim Toko ${currentSession.namaToko} (${currentSession.kodeToko})`;
-        document.getElementById("app-greeting-desc").textContent = "Atur jumlah station di toko Anda (1–6), lalu laporkan kondisi UPS tiap station.";
+        document.getElementById("app-greeting-desc").textContent = "Wajib pilih jumlah station di toko Anda (1–6), lalu laporkan kondisi UPS tiap station.";
         document.getElementById("user-progress-pill").classList.remove("hidden");
         document.getElementById("user-station-strip-wrapper").classList.remove("hidden");
 
@@ -1733,6 +1786,28 @@
 
     function updateUserWelcomeProgress() {
       if (!currentSession || currentSession.role !== "user") return;
+      const isChosen = hasSelectedStationCount(currentSession.kodeToko);
+      const progEl = document.getElementById("welcome-progress-text");
+      const pctTag = document.getElementById("user-station-complete-tag");
+      const strip = document.getElementById("user-station-strip");
+
+      if (!isChosen) {
+        if (progEl) progEl.textContent = "Pilih Jml Station";
+        if (pctTag) {
+          pctTag.textContent = "Belum diatur";
+          pctTag.className = "text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400";
+        }
+        if (strip) {
+          strip.innerHTML = `
+            <button type="button" onclick="focusStationCountBox()"
+              class="col-span-full py-2.5 px-3 rounded-xl border border-dashed border-amber-400/80 dark:border-amber-600/60 bg-amber-50/60 dark:bg-amber-950/25 text-[11px] font-semibold text-amber-700 dark:text-amber-300 text-center smooth-press">
+              Ketuk di sini untuk memilih Jumlah Station di Toko Ini (1–6) terlebih dahulu
+            </button>
+          `;
+        }
+        return;
+      }
+
       const stCount = getStoreStationCount(currentSession.kodeToko);
       const stations = getStationList(stCount);
       const validSet = new Set(stations);
@@ -1741,11 +1816,12 @@
       const filledInScope = new Set(myItems.map(d => d.station).filter(st => validSet.has(st))).size;
       const pct = Math.min(100, Math.round((filledInScope / stCount) * 100));
 
-      document.getElementById("welcome-progress-text").textContent = `${filledInScope} / ${stCount} Station`;
-      const pctTag = document.getElementById("user-station-complete-tag");
-      if (pctTag) pctTag.textContent = `${pct}% Selesai`;
+      if (progEl) progEl.textContent = `${filledInScope} / ${stCount} Station`;
+      if (pctTag) {
+        pctTag.textContent = `${pct}% Selesai`;
+        pctTag.className = "text-[11px] font-mono font-bold text-brand-blue dark:text-sky-400";
+      }
 
-      const strip = document.getElementById("user-station-strip");
       if (!strip) return;
 
       const bySt = {};
@@ -1804,13 +1880,53 @@
 
     function renderStationRadios(forceCheckedStation) {
       const grid = document.getElementById("station-radio-grid");
+      const rangeBadge = document.getElementById("step1-station-range-badge");
       if (!grid) return;
 
       const targetKode = getActiveTargetKode();
+      const isChosen = hasSelectedStationCount(targetKode);
+
+      if (!targetKode) {
+        if (rangeBadge) {
+          rangeBadge.textContent = "Pilih toko dulu";
+          rangeBadge.className = "text-[11px] font-mono font-semibold text-slate-400";
+        }
+        grid.innerHTML = `
+          <div class="col-span-full py-5 px-4 rounded-xl border border-dashed border-slate-200 dark:border-base-border bg-slate-50/60 dark:bg-base-surface/40 text-center text-xs text-slate-400">
+            Pilih <b>Kode Toko</b> dan <b>Jumlah Station</b> di atas terlebih dahulu.
+          </div>
+        `;
+        return;
+      }
+
+      if (!isChosen) {
+        if (rangeBadge) {
+          rangeBadge.textContent = "Wajib pilih jumlah station";
+          rangeBadge.className = "text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400";
+        }
+        grid.innerHTML = `
+          <button type="button" onclick="focusStationCountBox()"
+            class="col-span-full p-4 rounded-xl border border-dashed border-amber-400/80 dark:border-amber-700/70 bg-amber-50/60 dark:bg-amber-950/25 text-center space-y-1 smooth-press">
+            <div class="text-xs font-bold text-amber-700 dark:text-amber-300">
+              Jumlah Station Belum Dipilih
+            </div>
+            <p class="text-[11px] text-amber-700/80 dark:text-amber-300/80">
+              Pilih angka <b>1 sampai 6</b> pada bagian <b>Jumlah Station di Toko Ini</b> di atas untuk menampilkan daftar station.
+            </p>
+          </button>
+        `;
+        return;
+      }
+
       const stCount = getStoreStationCount(targetKode);
       const stations = getStationList(stCount);
 
-      let currentChecked = forceCheckedStation || document.querySelector('input[name="station"]:checked')?.value || "Station 1";
+      if (rangeBadge) {
+        rangeBadge.textContent = stCount === 1 ? "Station 1" : `Station 1 – ${stCount}`;
+        rangeBadge.className = "text-[11px] font-mono font-semibold text-slate-400";
+      }
+
+      let currentChecked = forceCheckedStation || document.querySelector('input[name="station"]:checked')?.value || getNextUnfilledStation();
       if (!stations.includes(currentChecked)) {
         currentChecked = getNextUnfilledStation();
       }
@@ -1906,8 +2022,30 @@
         return;
       }
 
+      if (!hasSelectedStationCount(kodeToko)) {
+        const box = document.getElementById("station-count-box");
+        if (box) {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          box.classList.add("ring-2", "ring-brand-red", "p-2.5");
+          setTimeout(() => box.classList.remove("ring-2", "ring-brand-red", "p-2.5"), 2400);
+        }
+        Swal.fire({
+          icon: "warning",
+          title: "Jumlah Station Wajib Dipilih",
+          text: "Silakan pilih berapa jumlah station yang ada di toko ini (1 sampai 6) terlebih dahulu.",
+          confirmButtonColor: "#0066CC"
+        });
+        return;
+      }
+
+      const stationRadio = document.querySelector('input[name="station"]:checked');
+      if (!stationRadio) {
+        Swal.fire("Pilih Station", "Silakan pilih nomor station terlebih dahulu.", "warning");
+        return;
+      }
+
       let id = document.getElementById("edit-ups-id").value;
-      const station = document.querySelector('input[name="station"]:checked').value;
+      const station = stationRadio.value;
       const merekUps = document.getElementById("input-merek-ups").value.trim().toUpperCase();
       const statusUps = document.querySelector('input[name="statusUps"]:checked').value;
       const keterangan = document.getElementById("input-keterangan").value.trim() || "-";
@@ -1981,9 +2119,15 @@
       }
 
       const stNum = getStationNumber(item.station);
-      const currentCount = getStoreStationCount(item.kodeToko);
-      if (stNum > currentCount && stNum <= 6) {
-        localStorage.setItem(`edp_station_count_${item.kodeToko}`, String(stNum));
+      if (!hasSelectedStationCount(item.kodeToko)) {
+        const storeItems = allUpsData.filter(d => d.kodeToko === item.kodeToko);
+        const maxStoreSt = Math.max(stNum, ...storeItems.map(d => getStationNumber(d.station)), 1);
+        localStorage.setItem(`edp_station_count_${item.kodeToko}`, String(Math.min(6, maxStoreSt)));
+      } else {
+        const currentCount = getStoreStationCount(item.kodeToko);
+        if (stNum > currentCount && stNum <= 6) {
+          localStorage.setItem(`edp_station_count_${item.kodeToko}`, String(stNum));
+        }
       }
 
       document.getElementById("edit-ups-id").value = item.id;
@@ -2598,21 +2742,27 @@
       const subtitle = document.getElementById("store-history-subtitle");
       const countBadge = document.getElementById("store-entry-count");
 
-      const stCount = getStoreStationCount(targetKode);
+      const isChosen = hasSelectedStationCount(targetKode);
+      const stCount = isChosen ? getStoreStationCount(targetKode) : null;
+
       if (subtitle) {
-        subtitle.textContent = stCount === 1 ? "Tersusun otomatis Station 1" : `Tersusun otomatis Station 1 – ${stCount}`;
+        if (!isChosen) {
+          subtitle.textContent = "Pilih jumlah station toko terlebih dahulu";
+        } else {
+          subtitle.textContent = stCount === 1 ? "Tersusun otomatis Station 1" : `Tersusun otomatis Station 1 – ${stCount}`;
+        }
       }
 
       if (!targetKode) {
         title.textContent = "Station Terinput";
-        countBadge.textContent = `0/${stCount} Unit`;
+        countBadge.textContent = "0 Unit";
         container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Pilih Kode Toko terlebih dahulu.</div>`;
         return;
       }
 
       const items = sortUpsRecords(allUpsData.filter(d => d.kodeToko === targetKode));
       title.textContent = `Data UPS · ${targetKode}`;
-      countBadge.textContent = `${items.length}/${stCount} Unit`;
+      countBadge.textContent = isChosen ? `${items.length}/${stCount} Unit` : `${items.length} Unit`;
 
       if (items.length === 0) {
         container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Belum ada data station untuk ${escapeHtml(targetKode)}.</div>`;
